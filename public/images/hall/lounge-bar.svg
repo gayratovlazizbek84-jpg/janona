@@ -1,0 +1,25 @@
+<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lounge Bar Seating">
+  <defs>
+    <radialGradient id="loungeBg" cx="50%" cy="35%" r="66%">
+      <stop offset="0%" stop-color="#2d1f11" />
+      <stop offset="100%" stop-color="#0b090c" />
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#loungeBg)" />
+  <!-- Amber backlit bottle shelves -->
+  <rect x="90" y="42" width="460" height="158" rx="8" fill="#16110c" stroke="#d4af37" stroke-opacity="0.45" />
+  <line x1="115" y1="96" x2="525" y2="96" stroke="#ebd078" stroke-width="2" stroke-opacity="0.65" />
+  <line x1="115" y1="150" x2="525" y2="150" stroke="#ebd078" stroke-width="2" stroke-opacity="0.65" />
+  <g fill="#422a13" stroke="#ebd078" stroke-opacity="0.4">
+    <rect x="140" y="60" width="14" height="34" rx="3" /><rect x="172" y="56" width="14" height="38" rx="3" />
+    <rect x="210" y="62" width="14" height="32" rx="3" /><rect x="285" y="54" width="16" height="40" rx="3" />
+    <rect x="330" y="58" width="14" height="36" rx="3" /><rect x="420" y="56" width="15" height="38" rx="3" />
+    <rect x="462" y="62" width="14" height="32" rx="3" />
+  </g>
+  <!-- Bar counter & leather armchairs -->
+  <polygon points="0,360 640,360 580,238 60,238" fill="#0d0c10" />
+  <rect x="120" y="218" width="400" height="22" rx="4" fill="#241b14" stroke="#d4af37" stroke-opacity="0.6" />
+  <ellipse cx="320" cy="292" rx="92" ry="22" fill="#1b1817" stroke="#d4af37" stroke-opacity="0.7" stroke-width="2" />
+  <rect x="168" y="252" width="54" height="48" rx="14" fill="#322319" stroke="#d4af37" stroke-opacity="0.4" />
+  <rect x="418" y="252" width="54" height="48" rx="14" fill="#322319" stroke="#d4af37" stroke-opacity="0.4" />
+</svg>

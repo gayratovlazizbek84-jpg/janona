@@ -1,0 +1,58 @@
+<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Amber Sky Penthouse">
+  <defs>
+    <linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a1224" />
+      <stop offset="65%" stop-color="#13213d" />
+      <stop offset="100%" stop-color="#0b0d14" />
+    </linearGradient>
+    <radialGradient id="haloGlow" cx="50%" cy="22%" r="45%">
+      <stop offset="0%" stop-color="#ebd078" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#ebd078" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#skyNight)" />
+  <!-- Panoramic city skyline windows -->
+  <g fill="#0c1528" stroke="#60a5fa" stroke-opacity="0.22">
+    <rect x="65" y="130" width="38" height="105" />
+    <rect x="112" y="95" width="44" height="140" />
+    <rect x="166" y="142" width="34" height="93" />
+    <rect x="295" y="78" width="48" height="157" />
+    <rect x="355" y="118" width="42" height="117" />
+    <rect x="445" y="102" width="52" height="133" />
+    <rect x="508" y="138" width="40" height="97" />
+  </g>
+  <!-- City window lights -->
+  <g fill="#ebd078" fill-opacity="0.72">
+    <rect x="76" y="150" width="4" height="6" /><rect x="86" y="165" width="4" height="6" />
+    <rect x="122" y="115" width="4" height="7" /><rect x="136" y="130" width="4" height="7" /><rect x="124" y="150" width="4" height="7" />
+    <rect x="310" y="98" width="5" height="8" /><rect x="324" y="116" width="5" height="8" /><rect x="312" y="138" width="5" height="8" />
+    <rect x="462" y="122" width="5" height="7" /><rect x="476" y="142" width="5" height="7" /><rect x="520" y="156" width="4" height="6" />
+  </g>
+  <!-- Window mullions -->
+  <line x1="160" y1="0" x2="160" y2="235" stroke="#080a0f" stroke-width="6" />
+  <line x1="320" y1="0" x2="320" y2="235" stroke="#080a0f" stroke-width="6" />
+  <line x1="480" y1="0" x2="480" y2="235" stroke="#080a0f" stroke-width="6" />
+  <rect width="640" height="360" fill="url(#haloGlow)" />
+  <!-- Floor -->
+  <polygon points="0,360 640,360 580,235 60,235" fill="#0d0f15" />
+  <line x1="60" y1="235" x2="580" y2="235" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1.5" />
+  <!-- Halo chandelier -->
+  <line x1="320" y1="0" x2="320" y2="52" stroke="#d4af37" stroke-width="2" />
+  <ellipse cx="320" cy="60" rx="86" ry="15" fill="none" stroke="#ebd078" stroke-width="2.5" />
+  <ellipse cx="320" cy="60" rx="56" ry="9" fill="none" stroke="#d4af37" stroke-opacity="0.65" stroke-width="1.5" />
+  <!-- Round luxury dining table & chairs -->
+  <ellipse cx="320" cy="272" rx="145" ry="34" fill="#1b1e28" stroke="#d4af37" stroke-opacity="0.7" stroke-width="2" />
+  <ellipse cx="320" cy="268" rx="115" ry="20" fill="none" stroke="#ebd078" stroke-opacity="0.28" />
+  <!-- Candles & wine glasses -->
+  <circle cx="260" cy="268" r="5" fill="#f6f4ef" fill-opacity="0.75" />
+  <circle cx="320" cy="265" r="5" fill="#f6f4ef" fill-opacity="0.75" />
+  <circle cx="380" cy="268" r="5" fill="#f6f4ef" fill-opacity="0.75" />
+  <rect x="292" y="246" width="5" height="16" rx="2" fill="#d4af37" />
+  <circle cx="294.5" cy="243" r="3" fill="#fef08a" />
+  <rect x="346" y="246" width="5" height="16" rx="2" fill="#d4af37" />
+  <circle cx="348.5" cy="243" r="3" fill="#fef08a" />
+  <!-- Upholstered chairs -->
+  <rect x="192" y="218" width="38" height="38" rx="10" fill="#2b2620" stroke="#d4af37" stroke-opacity="0.4" />
+  <rect x="301" y="212" width="38" height="38" rx="10" fill="#2b2620" stroke="#d4af37" stroke-opacity="0.4" />
+  <rect x="410" y="218" width="38" height="38" rx="10" fill="#2b2620" stroke="#d4af37" stroke-opacity="0.4" />
+</svg>

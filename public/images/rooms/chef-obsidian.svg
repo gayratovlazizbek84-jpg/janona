@@ -1,0 +1,30 @@
+<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chef Obsidian Table">
+  <defs>
+    <radialGradient id="chefBg" cx="50%" cy="38%" r="66%">
+      <stop offset="0%" stop-color="#29241b" />
+      <stop offset="100%" stop-color="#090a0d" />
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#chefBg)" />
+  <!-- Open culinary theater pass with warm overhead lamps -->
+  <rect x="70" y="54" width="500" height="146" rx="8" fill="#13141a" stroke="#d4af37" stroke-opacity="0.34" />
+  <circle cx="170" cy="86" r="24" fill="#ebd078" fill-opacity="0.22" />
+  <circle cx="320" cy="86" r="28" fill="#ebd078" fill-opacity="0.28" />
+  <circle cx="470" cy="86" r="24" fill="#ebd078" fill-opacity="0.22" />
+  <polygon points="150,54 190,54 182,74 158,74" fill="#d4af37" />
+  <polygon points="300,54 340,54 332,74 308,74" fill="#d4af37" />
+  <polygon points="450,54 490,54 482,74 458,74" fill="#d4af37" />
+  <!-- Black marble chef's counter -->
+  <polygon points="55,220 585,220 620,275 20,275" fill="#171920" stroke="#d4af37" stroke-opacity="0.65" stroke-width="2" />
+  <path d="M90 248 L195 232 M310 258 L440 236" stroke="#ffffff" stroke-opacity="0.1" stroke-width="2" />
+  <!-- Fine dining plates along the counter -->
+  <circle cx="165" cy="245" r="14" fill="#23252f" stroke="#d4af37" stroke-opacity="0.55" />
+  <circle cx="268" cy="245" r="14" fill="#23252f" stroke="#d4af37" stroke-opacity="0.55" />
+  <circle cx="372" cy="245" r="14" fill="#23252f" stroke="#d4af37" stroke-opacity="0.55" />
+  <circle cx="475" cy="245" r="14" fill="#23252f" stroke="#d4af37" stroke-opacity="0.55" />
+  <!-- Barstools -->
+  <ellipse cx="165" cy="306" rx="24" ry="9" fill="#2b2116" stroke="#d4af37" stroke-opacity="0.6" />
+  <ellipse cx="268" cy="306" rx="24" ry="9" fill="#2b2116" stroke="#d4af37" stroke-opacity="0.6" />
+  <ellipse cx="372" cy="306" rx="24" ry="9" fill="#2b2116" stroke="#d4af37" stroke-opacity="0.6" />
+  <ellipse cx="475" cy="306" rx="24" ry="9" fill="#2b2116" stroke="#d4af37" stroke-opacity="0.6" />
+</svg>

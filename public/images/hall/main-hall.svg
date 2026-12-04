@@ -1,0 +1,28 @@
+<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Main Dining Hall Table">
+  <defs>
+    <radialGradient id="mainHallBg" cx="50%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#2a2013" />
+      <stop offset="100%" stop-color="#0b0b0f" />
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#mainHallBg)" />
+  <!-- Warm wall panels -->
+  <rect x="42" y="30" width="140" height="185" rx="4" fill="none" stroke="#d4af37" stroke-opacity="0.24" />
+  <rect x="250" y="30" width="140" height="185" rx="4" fill="none" stroke="#d4af37" stroke-opacity="0.32" />
+  <rect x="458" y="30" width="140" height="185" rx="4" fill="none" stroke="#d4af37" stroke-opacity="0.24" />
+  <!-- Chandeliers -->
+  <circle cx="320" cy="48" r="26" fill="#ebd078" fill-opacity="0.24" />
+  <ellipse cx="320" cy="54" rx="74" ry="12" fill="none" stroke="#ebd078" stroke-width="2" />
+  <!-- Floor -->
+  <polygon points="0,360 640,360 580,238 60,238" fill="#0d0e13" />
+  <!-- Velvet chairs & set dining table -->
+  <rect x="200" y="210" width="44" height="44" rx="10" fill="#2d241b" stroke="#d4af37" stroke-opacity="0.45" />
+  <rect x="396" y="210" width="44" height="44" rx="10" fill="#2d241b" stroke="#d4af37" stroke-opacity="0.45" />
+  <ellipse cx="320" cy="268" rx="116" ry="30" fill="#1c1814" stroke="#d4af37" stroke-opacity="0.75" stroke-width="2" />
+  <!-- Table lamp & crystal glasses -->
+  <rect x="317" y="226" width="6" height="28" fill="#d4af37" />
+  <polygon points="300,226 340,226 332,206 308,206" fill="#ebd078" />
+  <circle cx="320" cy="218" r="28" fill="#ebd078" fill-opacity="0.22" />
+  <circle cx="255" cy="266" r="8" fill="#e5e7eb" fill-opacity="0.7" />
+  <circle cx="385" cy="266" r="8" fill="#e5e7eb" fill-opacity="0.7" />
+</svg>

@@ -1,0 +1,21 @@
+<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VIP Alcove Table">
+  <defs>
+    <radialGradient id="alcoveBg" cx="50%" cy="38%" r="64%">
+      <stop offset="0%" stop-color="#2b1e0f" />
+      <stop offset="100%" stop-color="#09090c" />
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#alcoveBg)" />
+  <!-- Draped VIP curtains -->
+  <path d="M0 0 H150 Q 108 165 65 360 H0 Z" fill="#19120f" stroke="#d4af37" stroke-opacity="0.35" />
+  <path d="M640 0 H490 Q 532 165 575 360 H640 Z" fill="#19120f" stroke="#d4af37" stroke-opacity="0.35" />
+  <!-- Golden crown emblem on back wall -->
+  <path d="M294 84 L306 102 L320 74 L334 102 L346 84 L340 116 H300 Z" fill="none" stroke="#ebd078" stroke-width="2.2" />
+  <!-- Curved VIP booth & marble table -->
+  <path d="M150 245 Q 150 176 320 176 Q 490 176 490 245 Z" fill="#2c2216" stroke="#d4af37" stroke-opacity="0.55" stroke-width="2" />
+  <ellipse cx="320" cy="272" rx="120" ry="30" fill="#161412" stroke="#ebd078" stroke-opacity="0.8" stroke-width="2" />
+  <rect x="304" y="242" width="5" height="18" fill="#d4af37" />
+  <circle cx="306.5" cy="239" r="3" fill="#fef08a" />
+  <rect x="331" y="242" width="5" height="18" fill="#d4af37" />
+  <circle cx="333.5" cy="239" r="3" fill="#fef08a" />
+</svg>
