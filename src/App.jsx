@@ -573,6 +573,74 @@ export default function App() {
     }));
   };
 
+  const handlePlaceMenuOrder = ({ items, customerId, guestName, locationId, orderType, grandTotal }) => {
+    const matchedTable = (state.hallTables || []).find((tb) => tb.id === locationId);
+    const matchedRoom = state.rooms.find((rm) => rm.id === locationId);
+    const isDineInTable = Boolean(matchedTable) && !String(orderType).toLowerCase().includes('takeaway');
+
+    setState((prev) => {
+      let nextHallTables = prev.hallTables || [];
+      let nextTransactions = prev.transactions;
+
+      if (isDineInTable && matchedTable) {
+        nextHallTables = nextHallTables.map((tb) => {
+          if (tb.id !== matchedTable.id) return tb;
+          const merged = [...(tb.orderItems || [])];
+          items.forEach((ord) => {
+            const idx = merged.findIndex((m) => m.menuItemId === ord.menuItemId);
+            if (idx >= 0) {
+              merged[idx] = { ...merged[idx], qty: merged[idx].qty + ord.qty };
+            } else {
+              merged.push({ menuItemId: ord.menuItemId, qty: ord.qty });
+            }
+          });
+          return {
+            ...tb,
+            status: 'Occupied',
+            customerId: customerId || tb.customerId,
+            orderItems: merged
+          };
+        });
+      } else {
+        nextTransactions = [
+          {
+            id: generateId('tx'),
+            customerId: customerId || prev.customers[0]?.id || '',
+            reservationId: '',
+            amount: grandTotal,
+            method: 'VIP Card',
+            date: getTodayISO(),
+            notes: `Menu POS (${orderType}) — ${guestName}${matchedRoom ? ` · ${matchedRoom.name}` : ''}`
+          },
+          ...prev.transactions
+        ];
+      }
+
+      const targetLabel = matchedTable
+        ? matchedTable.number
+        : matchedRoom
+        ? matchedRoom.name
+        : orderType;
+
+      return {
+        ...prev,
+        hallTables: nextHallTables,
+        transactions: nextTransactions,
+        activities: logActivity(
+          prev,
+          `POS Order (${targetLabel}) for ${guestName}: ${formatMoney(grandTotal, prev.settings.currency)}.`,
+          isDineInTable ? 'service' : 'payment'
+        )
+      };
+    });
+
+    notify(
+      'success',
+      t('menu.orderSummary'),
+      `${guestName} — ${formatMoney(grandTotal, state.settings.currency)}`
+    );
+  };
+
   // Settings handlers
   const handleSaveSettings = (nextSettings) => {
     setState((prev) => ({
@@ -678,7 +746,7 @@ export default function App() {
             onSaveMenuItem={handleSaveMenuItem}
             onDeleteMenuItem={handleDeleteMenuItem}
             onToggleMenuAvailability={handleToggleMenuAvailability}
-            onAddDishToTable={handleAddDishToTable}
+            onPlaceMenuOrder={handlePlaceMenuOrder}
           />
         )}
         {activePage === 'customers' && (
