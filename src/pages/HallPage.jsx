@@ -7,9 +7,16 @@ import { formatMoney } from '../data/formatters';
 
 const TABLE_STATUS_BADGE = {
   Available: 'badge-success',
-  Reserved: 'badge-warning',
-  Occupied: 'badge-danger',
-  Cleaning: 'badge-info'
+  Reserved: 'badge-info',
+  Occupied: 'badge-warning',
+  Cleaning: 'badge-danger'
+};
+
+const ZONE_DEFAULT_IMAGE = {
+  'Main Hall': '/images/janona-interior.jpg',
+  Terrace: '/images/hall/terrace.svg',
+  'Lounge Bar': '/images/hall/lounge-bar.svg',
+  'VIP Alcove': '/images/hall/vip-alcove.svg'
 };
 
 const EMPTY_TABLE = {
@@ -17,6 +24,7 @@ const EMPTY_TABLE = {
   zone: TABLE_ZONES[0],
   capacity: 4,
   status: 'Available',
+  imageUrl: ZONE_DEFAULT_IMAGE['Main Hall'],
   customerId: ''
 };
 
@@ -73,10 +81,28 @@ export default function HallPage({
       zone: table.zone,
       capacity: table.capacity,
       status: table.status,
+      imageUrl: table.imageUrl || ZONE_DEFAULT_IMAGE[table.zone] || ZONE_DEFAULT_IMAGE['Main Hall'],
       customerId: table.customerId || ''
     });
     setErrors({});
     setModalOpen(true);
+  };
+
+  const handlePhotoUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      setForm((prev) => ({ ...prev, imageUrl: String(reader.result || '') }));
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleQuickStatus = (table, nextStatus) => {
+    onSaveTable({
+      ...table,
+      status: nextStatus
+    });
   };
 
   const validate = () => {
@@ -97,6 +123,7 @@ export default function HallPage({
       ...form,
       number: form.number.trim(),
       capacity: Number(form.capacity),
+      imageUrl: form.imageUrl.trim() || ZONE_DEFAULT_IMAGE[form.zone] || ZONE_DEFAULT_IMAGE['Main Hall'],
       orderItems: editingTable?.orderItems || []
     });
     setModalOpen(false);
@@ -109,106 +136,156 @@ export default function HallPage({
 
   return (
     <div className="page-stack">
-      <div className="section-header-row">
-        <div>
-          <h2 className="section-heading">{t('hall.heading')}</h2>
-          <p className="section-desc">{t('hall.desc')}</p>
+      {/* Luxury Section Banner */}
+      <section className="luxury-section-banner">
+        <div className="luxury-banner-left">
+          <div className="luxury-banner-emblem">
+            <Icon name="hall" size={24} />
+          </div>
+          <div>
+            <h2 className="luxury-banner-title">{t('hall.heading')}</h2>
+            <p className="section-desc">{t('hall.desc')}</p>
+          </div>
         </div>
-        <button type="button" className="btn btn-primary" onClick={openCreateModal}>
+
+        <button
+          type="button"
+          className="btn btn-gold-gradient"
+          style={{ position: 'relative', zIndex: 1 }}
+          onClick={openCreateModal}
+        >
           <Icon name="plus" size={16} />
           <span>{t('hall.addBtn')}</span>
         </button>
+      </section>
+
+      {/* Zone Pills */}
+      <div className="filter-pills">
+        {['ALL', ...TABLE_ZONES].map((z) => {
+          const count = z === 'ALL' ? tables.length : tables.filter((tb) => tb.zone === z).length;
+          return (
+            <button
+              key={z}
+              type="button"
+              className={`luxury-filter-pill ${zoneFilter === z ? 'active' : ''}`}
+              onClick={() => setZoneFilter(z)}
+            >
+              <Icon name={z === 'ALL' ? 'star' : 'hall'} size={14} />
+              <span>{z === 'ALL' ? t('hall.allZones') : z} ({count})</span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Zone Pills & Summary */}
-      <div className="toolbar">
-        <div className="filter-pills">
-          {['ALL', ...TABLE_ZONES].map((z) => {
-            const count = z === 'ALL' ? tables.length : tables.filter((tb) => tb.zone === z).length;
-            return (
-              <button
-                key={z}
-                type="button"
-                className={`filter-pill ${zoneFilter === z ? 'active' : ''}`}
-                onClick={() => setZoneFilter(z)}
-              >
-                {z === 'ALL' ? t('hall.allZones') : z} ({count})
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Tables Floor Grid */}
-      <section className="hall-grid">
+      {/* Luxury Table Cards with Photos */}
+      <section className="rooms-grid">
         {filteredTables.map((table) => {
           const guest = state.customers.find((c) => c.id === table.customerId);
           const total = computeTableTotal(table);
           const itemCount = (table.orderItems || []).reduce((s, i) => s + Number(i.qty || 1), 0);
+          const tablePhoto = table.imageUrl || ZONE_DEFAULT_IMAGE[table.zone] || ZONE_DEFAULT_IMAGE['Main Hall'];
 
           return (
-            <article
-              key={table.id}
-              className={`table-card ${table.status === 'Occupied' ? 'occupied' : ''}`}
-            >
-              <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 }}>
-                <div>
-                  <div className="table-sub-text">{table.zone}</div>
-                  <h3 className="room-title" style={{ fontSize: '1.35rem' }}>{table.number}</h3>
-                </div>
-                <span className={`badge ${TABLE_STATUS_BADGE[table.status] || 'badge-neutral'}`}>
+            <article key={table.id} className="room-card">
+              <div className="room-visual">
+                <img
+                  src={tablePhoto}
+                  alt={`${table.number} — ${table.zone}`}
+                  className={tablePhoto === '/images/janona-interior.jpg' ? 'hall-crop-interior' : ''}
+                />
+                <span className="room-number-tag">{table.zone}</span>
+                <span className={`badge room-status-float ${TABLE_STATUS_BADGE[table.status] || 'badge-neutral'}`}>
                   <span className="badge-dot" />
                   {table.status}
                 </span>
               </div>
 
-              <div className="room-specs tabular-nums">
-                <div>
-                  <div className="table-sub-text">{t('hall.seats')}</div>
-                  <strong>{table.capacity} {t('rooms.guestsUnit')}</strong>
+              <div className="room-body">
+                <div className="room-head-row">
+                  <div className="room-emblem-mini">
+                    <Icon name="hall" size={18} />
+                  </div>
+                  <div>
+                    <h3 className="room-title">{table.number}</h3>
+                    <p className="room-desc" style={{ marginTop: 4 }}>
+                      {guest
+                        ? `VIP: ${guest.fullName} (${guest.membershipLevel})`
+                        : `${table.zone} · ${t('hall.seatGuest')}: —`}
+                    </p>
+                  </div>
                 </div>
-                <div style={{ textAlign: 'right' }}>
-                  <div className="table-sub-text">{t('hall.currentBill')}</div>
-                  <strong style={{ color: total > 0 ? 'var(--gold-primary)' : 'var(--text-muted)' }}>
-                    {total > 0 ? formatMoney(total, currency) : t('hall.emptyTable')}
-                  </strong>
+
+                <div className="room-specs-pair tabular-nums">
+                  <div className="room-spec-box">
+                    <span className="room-spec-icon">
+                      <Icon name="customers" size={18} />
+                    </span>
+                    <div>
+                      <div className="table-sub-text">{t('hall.seats')}</div>
+                      <strong style={{ fontSize: '0.92rem' }}>{table.capacity} {t('rooms.guestsUnit')}</strong>
+                    </div>
+                  </div>
+                  <div className="room-spec-box">
+                    <span className="room-spec-icon">
+                      <Icon name="coins" size={18} />
+                    </span>
+                    <div>
+                      <div className="table-sub-text">{t('hall.currentBill')}</div>
+                      <strong
+                        style={{
+                          fontSize: '0.92rem',
+                          color: total > 0 ? 'var(--gold-light)' : 'var(--text-muted)'
+                        }}
+                      >
+                        {total > 0 ? formatMoney(total, currency) : t('hall.emptyTable')}
+                      </strong>
+                    </div>
+                  </div>
                 </div>
-              </div>
 
-              <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-                {guest ? (
-                  <span>VIP: <strong style={{ color: 'var(--text-primary)' }}>{guest.fullName}</strong></span>
-                ) : (
-                  <span className="table-sub-text">{t('hall.seatGuest')}: —</span>
-                )}
-              </div>
+                <div className="room-status-bar">
+                  <span className="room-status-bar-label">
+                    <Icon name="tag" size={14} />
+                    <span>{t('common.status')}</span>
+                  </span>
+                  <select
+                    className="room-status-select"
+                    value={table.status}
+                    onChange={(e) => handleQuickStatus(table, e.target.value)}
+                  >
+                    {TABLE_STATUSES.map((st) => (
+                      <option key={st} value={st}>{st}</option>
+                    ))}
+                  </select>
+                </div>
 
-              <div className="row-actions" style={{ marginTop: 'auto', justifyContent: 'space-between' }}>
-                <button
-                  type="button"
-                  className="btn btn-primary btn-sm"
-                  style={{ flex: 1 }}
-                  onClick={() => setOrderTableId(table.id)}
-                >
-                  <Icon name="utensils" size={14} />
-                  <span>{t('hall.tableOrder')} ({itemCount})</span>
-                </button>
-                <button
-                  type="button"
-                  className="btn-icon"
-                  title={t('common.edit')}
-                  onClick={() => openEditModal(table)}
-                >
-                  <Icon name="edit" size={15} />
-                </button>
-                <button
-                  type="button"
-                  className="btn-icon danger"
-                  title={t('common.delete')}
-                  onClick={() => setDeleteTarget(table)}
-                >
-                  <Icon name="trash" size={15} />
-                </button>
+                <div className="room-actions">
+                  <button
+                    type="button"
+                    className="btn btn-gold-gradient btn-sm"
+                    style={{ flex: 1 }}
+                    onClick={() => setOrderTableId(table.id)}
+                  >
+                    <Icon name="utensils" size={14} />
+                    <span>{t('hall.tableOrder')} ({itemCount})</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-icon"
+                    title={t('common.edit')}
+                    onClick={() => openEditModal(table)}
+                  >
+                    <Icon name="edit" size={15} />
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-icon danger"
+                    title={t('common.delete')}
+                    onClick={() => setDeleteTarget(table)}
+                  >
+                    <Icon name="trash" size={15} />
+                  </button>
+                </div>
               </div>
             </article>
           );
@@ -248,7 +325,15 @@ export default function HallPage({
               <select
                 className="form-control"
                 value={form.zone}
-                onChange={(e) => setForm({ ...form, zone: e.target.value })}
+                onChange={(e) => {
+                  const nextZone = e.target.value;
+                  const isUsingDefault = Object.values(ZONE_DEFAULT_IMAGE).includes(form.imageUrl);
+                  setForm({
+                    ...form,
+                    zone: nextZone,
+                    imageUrl: isUsingDefault ? ZONE_DEFAULT_IMAGE[nextZone] : form.imageUrl
+                  });
+                }}
               >
                 {TABLE_ZONES.map((z) => (
                   <option key={z} value={z}>{z}</option>
@@ -281,6 +366,25 @@ export default function HallPage({
                   <option key={st} value={st}>{st}</option>
                 ))}
               </select>
+            </div>
+          </div>
+
+          <div className="form-grid-2" style={{ alignItems: 'end' }}>
+            <div className="form-field">
+              <label className="form-label">Photo URL (Optional)</label>
+              <input
+                type="text"
+                className="form-control"
+                value={form.imageUrl}
+                onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
+              />
+            </div>
+            <div className="form-field">
+              <label className="btn btn-secondary" style={{ cursor: 'pointer', width: '100%' }}>
+                <Icon name="upload" size={15} />
+                <span>Upload Table Photo</span>
+                <input type="file" accept="image/*" hidden onChange={handlePhotoUpload} />
+              </label>
             </div>
           </div>
 

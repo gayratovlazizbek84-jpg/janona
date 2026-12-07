@@ -1,0 +1,39 @@
+<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Imperial Vault">
+  <defs>
+    <radialGradient id="vaultBg" cx="50%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#2b121b" />
+      <stop offset="100%" stop-color="#0b090c" />
+    </radialGradient>
+    <radialGradient id="vaultWarm" cx="50%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#vaultBg)" />
+  <rect width="640" height="360" fill="url(#vaultWarm)" />
+  <!-- Illuminated wine cellar shelves -->
+  <g stroke="#d4af37" stroke-opacity="0.32" fill="#150b10">
+    <rect x="34" y="34" width="128" height="200" rx="6" />
+    <rect x="478" y="34" width="128" height="200" rx="6" />
+  </g>
+  <g fill="#581c2e" stroke="#d4af37" stroke-opacity="0.4">
+    <rect x="48" y="56" width="100" height="8" rx="2" /><rect x="48" y="102" width="100" height="8" rx="2" />
+    <rect x="48" y="148" width="100" height="8" rx="2" /><rect x="48" y="194" width="100" height="8" rx="2" />
+    <rect x="492" y="56" width="100" height="8" rx="2" /><rect x="492" y="102" width="100" height="8" rx="2" />
+    <rect x="492" y="148" width="100" height="8" rx="2" /><rect x="492" y="194" width="100" height="8" rx="2" />
+  </g>
+  <!-- Central marble feature wall + gold crown emblem -->
+  <rect x="184" y="28" width="272" height="206" rx="8" fill="#121015" stroke="#d4af37" stroke-opacity="0.28" />
+  <path d="M292 92 L304 110 L320 82 L336 110 L348 92 L342 124 H298 Z" fill="none" stroke="#ebd078" stroke-width="2.2" />
+  <line x1="298" y1="130" x2="342" y2="130" stroke="#ebd078" stroke-width="2" />
+  <!-- Floor -->
+  <polygon points="0,360 640,360 580,242 60,242" fill="#0d0a0d" />
+  <!-- Velvet burgundy curved VIP sofa -->
+  <path d="M135 236 Q 135 174 320 174 Q 505 174 505 236 L 472 252 Q 472 204 320 204 Q 168 204 168 252 Z" fill="#4c1424" stroke="#d4af37" stroke-opacity="0.45" stroke-width="1.5" />
+  <!-- Central oval marble table -->
+  <ellipse cx="320" cy="272" rx="112" ry="28" fill="#231c21" stroke="#d4af37" stroke-opacity="0.7" stroke-width="2" />
+  <rect x="306" y="246" width="6" height="16" rx="2" fill="#ebd078" />
+  <circle cx="309" cy="243" r="3.2" fill="#fef08a" />
+  <rect x="330" y="246" width="6" height="16" rx="2" fill="#ebd078" />
+  <circle cx="333" cy="243" r="3.2" fill="#fef08a" />
+</svg>

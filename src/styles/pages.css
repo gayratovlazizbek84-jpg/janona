@@ -483,6 +483,63 @@
   gap: 20px;
 }
 
+.rooms-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.rooms-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.room-card.is-available {
+  border: 1.5px solid var(--gold-light);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), 0 0 26px rgba(212, 175, 55, 0.16);
+}
+
+.room-card.is-booked {
+  border-color: var(--border-default);
+  box-shadow: var(--shadow-sm);
+}
+
+.room-meta-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0 4px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.9rem;
+}
+
+.room-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.room-meta-item svg {
+  color: var(--gold-primary);
+}
+
+@media (max-width: 1180px) {
+  .rooms-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .rooms-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
 .room-card {
   background: linear-gradient(180deg, var(--bg-card) 0%, rgba(12, 13, 17, 0.96) 100%);
   border: 1px solid var(--border-gold);
@@ -517,6 +574,10 @@
   height: 100%;
   object-fit: cover;
   transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.room-visual img.hall-crop-interior {
+  object-position: 88% 64%;
 }
 
 .room-card:hover .room-visual img {
@@ -840,16 +901,38 @@
 .dashboard-hero-banner {
   position: relative;
   border-radius: var(--radius-xl);
-  padding: 26px 28px;
+  padding: 28px 30px;
   border: 1px solid var(--border-gold);
   background:
-    radial-gradient(circle at 82% 28%, rgba(212, 175, 55, 0.2), transparent 46%),
-    linear-gradient(115deg, rgba(18, 19, 24, 0.98) 0%, rgba(24, 21, 14, 0.94) 65%, rgba(15, 14, 11, 0.98) 100%);
+    radial-gradient(circle at 82% 28%, rgba(212, 175, 55, 0.18), transparent 46%),
+    linear-gradient(115deg, #0e1312 0%, #111614 65%, #0c0d10 100%);
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+}
+
+.dashboard-hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 90% 52%;
+  opacity: 0.36;
+  pointer-events: none;
+}
+
+.dashboard-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(92deg, rgba(10, 14, 13, 0.96) 0%, rgba(12, 16, 15, 0.82) 56%, rgba(12, 14, 15, 0.38) 100%);
+  pointer-events: none;
+}
+
+[data-theme='ivory-atelier'] .dashboard-hero-scrim {
+  background: linear-gradient(92deg, rgba(255, 255, 255, 0.95) 0%, rgba(250, 246, 236, 0.82) 60%, rgba(250, 246, 236, 0.45) 100%);
 }
 
 [data-theme='ivory-atelier'] .dashboard-hero-banner {
@@ -1031,19 +1114,31 @@
   flex-direction: column;
   justify-content: space-between;
   padding: 22px;
-  background:
-    radial-gradient(circle at 85% 45%, rgba(212, 175, 55, 0.2), transparent 55%),
-    var(--bg-card);
+  border: 1px solid var(--border-gold);
+  background: var(--bg-card);
 }
 
-.club-showcase-art {
+.club-showcase-photo {
   position: absolute;
-  right: -14px;
-  bottom: -10px;
-  width: 180px;
-  height: 140px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 86% 62%;
   opacity: 0.45;
   pointer-events: none;
+}
+
+.club-showcase-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, rgba(11, 15, 14, 0.94) 0%, rgba(11, 15, 14, 0.72) 55%, rgba(11, 15, 14, 0.35) 100%);
+  pointer-events: none;
+}
+
+.club-showcase-content {
+  position: relative;
+  z-index: 2;
 }
 
 .overview-status-grid {

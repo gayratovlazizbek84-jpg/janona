@@ -81,6 +81,7 @@ export default function RegisterPage({
   return (
     <div className="auth-shell">
       <section className="auth-showcase">
+        <img src="/images/janona-interior.jpg" alt="" className="auth-showcase-photo" />
         <div className="auth-showcase-grid" />
         <div className="auth-brand">
           <div className="auth-brand-mark">

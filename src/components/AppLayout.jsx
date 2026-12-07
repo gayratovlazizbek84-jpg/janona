@@ -157,6 +157,26 @@ export default function AppLayout({
         </nav>
 
         <div className="sidebar-footer">
+          <div
+            className="sidebar-promo-card"
+            onClick={() => handleSelectNav('hall')}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') handleSelectNav('hall');
+            }}
+          >
+            <img src="/images/janona-interior.jpg" alt={settings.restaurantName} />
+            <div className="sidebar-promo-content">
+              <div className="serif-title" style={{ fontSize: '1.15rem', fontWeight: 600, color: 'var(--gold-light)' }}>
+                {settings.restaurantName}
+              </div>
+              <div style={{ fontSize: '0.72rem', color: '#d4d0c8' }}>
+                {settings.restaurantTagline || 'Premium Restoran'}
+              </div>
+            </div>
+          </div>
+
           <div className="sidebar-user-card">
             <div className="avatar-circle">{initials}</div>
             <div className="sidebar-user-meta">

@@ -140,6 +140,8 @@ export default function DashboardPage({ state, t, onNavigate, onOpenNewReservati
     <div className="page-stack">
       {/* Hero Greeting Banner */}
       <section className="dashboard-hero-banner">
+        <img src="/images/janona-interior.jpg" alt="" className="dashboard-hero-photo" />
+        <div className="dashboard-hero-scrim" />
         <div className="dashboard-hero-copy">
           <h2 className="dashboard-hero-title">
             {t('hero.welcomeBack')} {state.settings.adminFirstName}!
@@ -161,13 +163,6 @@ export default function DashboardPage({ state, t, onNavigate, onOpenNewReservati
             <span>{t('nav.adminPanel')}</span>
           </button>
         </div>
-
-        <svg className="dashboard-hero-art" viewBox="0 0 360 120" fill="none" aria-hidden="true">
-          <circle cx="240" cy="24" r="46" stroke="#d4af37" strokeOpacity="0.25" />
-          <circle cx="240" cy="24" r="24" stroke="#ebd078" strokeOpacity="0.35" />
-          <ellipse cx="265" cy="94" rx="74" ry="18" stroke="#d4af37" strokeOpacity="0.4" />
-          <ellipse cx="145" cy="100" rx="52" ry="14" stroke="#d4af37" strokeOpacity="0.25" />
-        </svg>
       </section>
 
       {/* 5 Luxury KPI Sparkline Cards */}
@@ -298,7 +293,9 @@ export default function DashboardPage({ state, t, onNavigate, onOpenNewReservati
         </div>
 
         <div className="panel club-showcase-card">
-          <div>
+          <img src="/images/janona-interior.jpg" alt="" className="club-showcase-photo" />
+          <div className="club-showcase-scrim" />
+          <div className="club-showcase-content">
             <div className="brand-emblem" style={{ width: 46, height: 46, borderRadius: '50%', marginBottom: 14 }}>
               <BrandEmblem
                 preset={state.settings.logoPreset}
@@ -314,24 +311,16 @@ export default function DashboardPage({ state, t, onNavigate, onOpenNewReservati
             </p>
           </div>
 
-          <div style={{ marginTop: 22, position: 'relative', zIndex: 2 }}>
+          <div className="club-showcase-content" style={{ marginTop: 22 }}>
             <button
               type="button"
-              className="btn btn-primary btn-sm"
-              onClick={() => onNavigate('memberships')}
+              className="btn btn-gold-gradient btn-sm"
+              onClick={() => onNavigate('hall')}
             >
               <span>{t('hero.viewDetails')}</span>
               <Icon name="arrowRight" size={14} />
             </button>
           </div>
-
-          <svg className="club-showcase-art" viewBox="0 0 200 150" fill="none" aria-hidden="true">
-            <ellipse cx="120" cy="112" rx="68" ry="20" stroke="#d4af37" strokeWidth="1.5" />
-            <circle cx="95" cy="108" r="8" stroke="#ebd078" />
-            <circle cx="138" cy="108" r="8" stroke="#ebd078" />
-            <line x1="120" y1="0" x2="120" y2="38" stroke="#d4af37" />
-            <ellipse cx="120" cy="42" rx="34" ry="8" stroke="#ebd078" />
-          </svg>
         </div>
       </section>
 

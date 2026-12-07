@@ -199,16 +199,25 @@ export const TRANSLATIONS = {
       privilege: 'Chegirma imtiyozi'
     },
     rooms: {
-      heading: 'Maxsus VIP Xonalar',
-      desc: 'Xonalar sig‘imi, narxi, holati va bo‘sh vaqtlarini boshqaring.',
+      heading: 'VIP Xonalar',
+      desc: 'Eng yaxshi dam olish uchun maxsus joy',
       addBtn: 'Yangi xona qo‘shish',
+      searchPh: 'Xonani qidirish...',
       allRooms: 'Barcha xonalar',
       capacity: 'Maksimal sig‘im',
       guestsUnit: 'kishi',
       price: 'Xona narxi',
       roomStatus: 'Xona holati',
       reserveBtn: 'Bron qilish',
-      scheduleBtn: 'Jadval'
+      bookedBtn: 'Band',
+      detailsBtn: 'Batafsil',
+      scheduleBtn: 'Jadval',
+      statusLabels: {
+        Available: 'Mavjud',
+        Reserved: 'Band',
+        Occupied: 'Band',
+        Maintenance: 'Ta’mirda'
+      }
     },
     reservations: {
       heading: 'Bronlar Boshqaruvi',
@@ -525,16 +534,25 @@ export const TRANSLATIONS = {
       privilege: 'Скидка клуба'
     },
     rooms: {
-      heading: 'Приватные VIP-залы',
-      desc: 'Настройка вместимости, тарифов, статуса зала и просмотр расписания.',
+      heading: 'VIP Залы',
+      desc: 'Исключительное пространство для вашего отдыха',
       addBtn: 'Добавить зал',
+      searchPh: 'Поиск зала...',
       allRooms: 'Все залы',
       capacity: 'Вместимость',
       guestsUnit: 'гостей',
       price: 'Стоимость зала',
       roomStatus: 'Статус зала',
       reserveBtn: 'Забронировать',
-      scheduleBtn: 'Расписание'
+      bookedBtn: 'Занято',
+      detailsBtn: 'Подробнее',
+      scheduleBtn: 'Расписание',
+      statusLabels: {
+        Available: 'Свободен',
+        Reserved: 'Занят',
+        Occupied: 'Занят',
+        Maintenance: 'Ремонт'
+      }
     },
     reservations: {
       heading: 'Система бронирования',
@@ -851,16 +869,25 @@ export const TRANSLATIONS = {
       privilege: 'Exclusive Privilege'
     },
     rooms: {
-      heading: 'Private Dining Salons',
-      desc: 'Configure private room capacities, rates, operational status, and booking calendars.',
+      heading: 'VIP Rooms',
+      desc: 'Exclusive private salons curated for luxury hospitality',
       addBtn: 'Add Private Room',
+      searchPh: 'Search room...',
       allRooms: 'All Salons',
       capacity: 'Max Capacity',
       guestsUnit: 'Guests',
       price: 'Salon Rate',
       roomStatus: 'Room Status',
       reserveBtn: 'Reserve Room',
-      scheduleBtn: 'Schedule'
+      bookedBtn: 'Booked',
+      detailsBtn: 'Details',
+      scheduleBtn: 'Schedule',
+      statusLabels: {
+        Available: 'Available',
+        Reserved: 'Reserved',
+        Occupied: 'Occupied',
+        Maintenance: 'Maintenance'
+      }
     },
     reservations: {
       heading: 'Private Room Reservations',

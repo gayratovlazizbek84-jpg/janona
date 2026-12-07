@@ -1,0 +1,24 @@
+<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Silk Road Lounge">
+  <defs>
+    <radialGradient id="silkBg" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#282034" />
+      <stop offset="100%" stop-color="#0b0a0f" />
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#silkBg)" />
+  <!-- Arched gilded niches -->
+  <path d="M72 230 V105 A58 58 0 0 1 188 105 V230 Z" fill="#171320" stroke="#d4af37" stroke-opacity="0.38" stroke-width="1.5" />
+  <path d="M262 230 V95 A58 58 0 0 1 378 95 V230 Z" fill="#171320" stroke="#d4af37" stroke-opacity="0.48" stroke-width="1.5" />
+  <path d="M452 230 V105 A58 58 0 0 1 568 105 V230 Z" fill="#171320" stroke="#d4af37" stroke-opacity="0.38" stroke-width="1.5" />
+  <!-- Warm amber wall sconces -->
+  <circle cx="130" cy="115" r="18" fill="#ebd078" fill-opacity="0.22" /><circle cx="130" cy="115" r="5" fill="#fef08a" />
+  <circle cx="320" cy="105" r="24" fill="#ebd078" fill-opacity="0.26" /><circle cx="320" cy="105" r="6" fill="#fef08a" />
+  <circle cx="510" cy="115" r="18" fill="#ebd078" fill-opacity="0.22" /><circle cx="510" cy="115" r="5" fill="#fef08a" />
+  <!-- Floor -->
+  <polygon points="0,360 640,360 580,235 60,235" fill="#0d0c12" />
+  <!-- Velvet lounge booths & low golden cocktail table -->
+  <rect x="135" y="198" width="370" height="44" rx="14" fill="#312442" stroke="#d4af37" stroke-opacity="0.45" />
+  <ellipse cx="320" cy="276" rx="126" ry="26" fill="#1b1824" stroke="#d4af37" stroke-opacity="0.72" stroke-width="2" />
+  <circle cx="290" cy="272" r="6" fill="#ebd078" fill-opacity="0.8" />
+  <circle cx="350" cy="272" r="6" fill="#ebd078" fill-opacity="0.8" />
+</svg>

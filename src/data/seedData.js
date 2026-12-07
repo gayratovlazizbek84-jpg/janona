@@ -51,6 +51,7 @@ export const CURRENCY_OPTIONS = {
 };
 
 export const THEME_OPTIONS = [
+  { id: 'janona-emerald', name: 'Janona Emerald & Gold', swatch: '#0e1413', accent: '#dfb95b' },
   { id: 'obsidian-gold', name: 'Obsidian Gold', swatch: '#121318', accent: '#d4af37' },
   { id: 'midnight-slate', name: 'Midnight Slate', swatch: '#0f1520', accent: '#d8b85a' },
   { id: 'espresso-bronze', name: 'Espresso Bronze', swatch: '#17110e', accent: '#d19c54' },
@@ -126,7 +127,7 @@ export function createSeedData() {
       email: 'concierge@janonaclub.uz',
       currency: 'UZS',
       language: 'uz',
-      theme: 'obsidian-gold'
+      theme: 'janona-emerald'
     },
     customers: [
       {
@@ -203,69 +204,69 @@ export function createSeedData() {
     rooms: [
       {
         id: 'room-1',
-        name: 'The Sovereign Salon',
+        name: 'Zarafshon Zal',
         roomNumber: 'PR-01',
         capacity: 14,
         price: 6500000,
-        status: 'Reserved',
+        status: 'Available',
         styleTheme: 'sovereign',
-        imageUrl: '',
-        description: 'Grand walnut-paneled private suite with fireplace, private bar, and acoustic isolation.'
+        imageUrl: '/images/rooms/sovereign-salon.jpg',
+        description: 'Eng katta va eng hashamatli zal'
       },
       {
         id: 'room-2',
-        name: 'Amber Sky Penthouse',
+        name: 'Royal Zal',
         roomNumber: 'PR-02',
         capacity: 10,
         price: 5200000,
-        status: 'Available',
+        status: 'Reserved',
         styleTheme: 'penthouse',
-        imageUrl: '',
-        description: 'Panoramic city terrace overlooking Tashkent skyline with dedicated sommelier service.'
+        imageUrl: '/images/rooms/amber-penthouse.svg',
+        description: 'Premium darajadagi zal'
       },
       {
         id: 'room-3',
-        name: 'Imperial Vault',
+        name: 'Imperial Zal',
         roomNumber: 'PR-03',
         capacity: 8,
         price: 4400000,
         status: 'Occupied',
         styleTheme: 'vault',
-        imageUrl: '',
-        description: 'Intimate wine-cellar dining room surrounded by rare collector vintages.'
+        imageUrl: '/images/rooms/imperial-vault.svg',
+        description: "Oila va do'stlar uchun ideal joy"
       },
       {
         id: 'room-4',
-        name: 'Emerald Atrium',
+        name: 'Elite Zal',
         roomNumber: 'PR-04',
-        capacity: 18,
-        price: 7800000,
+        capacity: 12,
+        price: 5000000,
         status: 'Available',
         styleTheme: 'atrium',
-        imageUrl: '',
-        description: 'Botanical glass conservatory ideal for milestone celebrations and diplomatic dinners.'
+        imageUrl: '/images/rooms/emerald-atrium.jpg',
+        description: 'Zamonaviy va qulay zal'
       },
       {
         id: 'room-5',
-        name: 'Silk Road Lounge',
+        name: 'Prestige Zal',
         roomNumber: 'PR-05',
-        capacity: 6,
-        price: 3500000,
+        capacity: 16,
+        price: 7000000,
         status: 'Available',
         styleTheme: 'lounge',
-        imageUrl: '',
-        description: 'Velvet booth salon designed for confidential executive briefings and tastings.'
+        imageUrl: '/images/rooms/silk-lounge.svg',
+        description: 'Maxsus tadbirlar uchun'
       },
       {
         id: 'room-6',
-        name: 'Chef’s Obsidian Table',
+        name: 'Luxury Zal',
         roomNumber: 'PR-06',
-        capacity: 8,
-        price: 5900000,
+        capacity: 6,
+        price: 3500000,
         status: 'Maintenance',
         styleTheme: 'obsidian',
-        imageUrl: '',
-        description: 'Direct kitchen-view marble counter with live culinary theater.'
+        imageUrl: '/images/rooms/chef-obsidian.svg',
+        description: 'Shaxsiy uchrashuvlar uchun maxsus zal'
       }
     ],
     services: [
@@ -523,15 +524,15 @@ export function createSeedData() {
       { id: 'vis-6', customerId: 'cust-7', date: twoDaysAgo, roomName: 'Emerald Atrium', guests: 16, notes: 'Corporate dinner with acoustic ambiance.' }
     ],
     hallTables: [
-      { id: 'tbl-1', number: 'Table #1', zone: 'Main Hall', capacity: 4, status: 'Occupied', customerId: 'cust-1', orderItems: [{ menuItemId: 'menu-3', qty: 2 }, { menuItemId: 'menu-7', qty: 2 }] },
-      { id: 'tbl-2', number: 'Table #2', zone: 'Main Hall', capacity: 2, status: 'Available', customerId: '', orderItems: [] },
-      { id: 'tbl-3', number: 'Table #3', zone: 'Main Hall', capacity: 6, status: 'Reserved', customerId: 'cust-2', orderItems: [] },
-      { id: 'tbl-4', number: 'Table #4', zone: 'Main Hall', capacity: 4, status: 'Available', customerId: '', orderItems: [] },
-      { id: 'tbl-5', number: 'Table #5', zone: 'VIP Alcove', capacity: 6, status: 'Occupied', customerId: 'cust-4', orderItems: [{ menuItemId: 'menu-4', qty: 1 }, { menuItemId: 'menu-8', qty: 2 }] },
-      { id: 'tbl-6', number: 'Table #6', zone: 'Terrace', capacity: 4, status: 'Available', customerId: '', orderItems: [] },
-      { id: 'tbl-7', number: 'Table #7', zone: 'Terrace', capacity: 8, status: 'Reserved', customerId: 'cust-3', orderItems: [] },
-      { id: 'tbl-8', number: 'Table #8', zone: 'Lounge Bar', capacity: 2, status: 'Cleaning', customerId: '', orderItems: [] },
-      { id: 'tbl-9', number: 'Table #9', zone: 'VIP Alcove', capacity: 6, status: 'Available', customerId: '', orderItems: [] }
+      { id: 'tbl-1', number: 'Table #1', zone: 'Main Hall', capacity: 4, status: 'Occupied', imageUrl: '/images/janona-interior.jpg', customerId: 'cust-1', orderItems: [{ menuItemId: 'menu-3', qty: 2 }, { menuItemId: 'menu-7', qty: 2 }] },
+      { id: 'tbl-2', number: 'Table #2', zone: 'Main Hall', capacity: 2, status: 'Available', imageUrl: '/images/janona-interior.jpg', customerId: '', orderItems: [] },
+      { id: 'tbl-3', number: 'Table #3', zone: 'Main Hall', capacity: 6, status: 'Reserved', imageUrl: '/images/janona-interior.jpg', customerId: 'cust-2', orderItems: [] },
+      { id: 'tbl-4', number: 'Table #4', zone: 'Main Hall', capacity: 4, status: 'Available', imageUrl: '/images/janona-interior.jpg', customerId: '', orderItems: [] },
+      { id: 'tbl-5', number: 'Table #5', zone: 'VIP Alcove', capacity: 6, status: 'Occupied', imageUrl: '/images/hall/vip-alcove.svg', customerId: 'cust-4', orderItems: [{ menuItemId: 'menu-4', qty: 1 }, { menuItemId: 'menu-8', qty: 2 }] },
+      { id: 'tbl-6', number: 'Table #6', zone: 'Terrace', capacity: 4, status: 'Available', imageUrl: '/images/hall/terrace.svg', customerId: '', orderItems: [] },
+      { id: 'tbl-7', number: 'Table #7', zone: 'Terrace', capacity: 8, status: 'Reserved', imageUrl: '/images/hall/terrace.svg', customerId: 'cust-3', orderItems: [] },
+      { id: 'tbl-8', number: 'Table #8', zone: 'Lounge Bar', capacity: 2, status: 'Cleaning', imageUrl: '/images/hall/lounge-bar.svg', customerId: '', orderItems: [] },
+      { id: 'tbl-9', number: 'Table #9', zone: 'VIP Alcove', capacity: 6, status: 'Available', imageUrl: '/images/hall/vip-alcove.svg', customerId: '', orderItems: [] }
     ],
     menuItems: [
       { id: 'menu-1', name: 'Black Truffle Burrata', category: 'Starters', price: 240000, prepTime: 12, available: true, isChefSpecial: true, imageUrl: '/images/menu/burrata.jpg', description: 'Creamy Pugliese burrata with shaved Perigord truffle and aged balsamic.' },

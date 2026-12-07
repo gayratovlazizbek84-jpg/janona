@@ -28,16 +28,68 @@ export function loadAppState() {
       !rawSettings.restaurantName || rawSettings.restaurantName === 'Aurelia Privé'
         ? fallback.settings.restaurantName
         : rawSettings.restaurantName;
+    const theme =
+      !rawSettings.theme || rawSettings.theme === 'obsidian-gold'
+        ? 'janona-emerald'
+        : rawSettings.theme;
+
+    const legacyRoomNames = new Set([
+      'The Sovereign Salon',
+      'Amber Sky Penthouse',
+      'Imperial Vault',
+      'Emerald Atrium',
+      'Silk Road Lounge',
+      'Chef’s Obsidian Table'
+    ]);
+
+    const mergedRooms = Array.isArray(parsed.rooms)
+      ? parsed.rooms.map((rm) => {
+          const seedMatch = fallback.rooms.find((s) => s.id === rm.id);
+          if (!seedMatch) return rm;
+          if (legacyRoomNames.has(rm.name)) {
+            return {
+              ...rm,
+              name: seedMatch.name,
+              description: seedMatch.description,
+              capacity: seedMatch.capacity,
+              price: seedMatch.price,
+              status: seedMatch.status,
+              imageUrl: rm.imageUrl || seedMatch.imageUrl
+            };
+          }
+          return rm.imageUrl ? rm : { ...rm, imageUrl: seedMatch.imageUrl };
+        })
+      : fallback.rooms;
+
+    const zoneImageFallback = {
+      'Main Hall': '/images/janona-interior.jpg',
+      Terrace: '/images/hall/terrace.svg',
+      'Lounge Bar': '/images/hall/lounge-bar.svg',
+      'VIP Alcove': '/images/hall/vip-alcove.svg'
+    };
+
+    const mergedHallTables = Array.isArray(parsed.hallTables)
+      ? parsed.hallTables.map((tb) => {
+          if (tb.imageUrl && tb.imageUrl !== '/images/hall/main-hall.svg') return tb;
+          const seedMatch = fallback.hallTables.find((s) => s.id === tb.id);
+          return {
+            ...tb,
+            imageUrl: seedMatch?.imageUrl || zoneImageFallback[tb.zone] || '/images/janona-interior.jpg'
+          };
+        })
+      : fallback.hallTables;
 
     return {
       ...fallback,
       ...parsed,
-      hallTables: Array.isArray(parsed.hallTables) ? parsed.hallTables : fallback.hallTables,
+      rooms: mergedRooms,
+      hallTables: mergedHallTables,
       menuItems: mergedMenuItems,
       settings: {
         ...fallback.settings,
         ...rawSettings,
-        restaurantName
+        restaurantName,
+        theme
       }
     };
   } catch {

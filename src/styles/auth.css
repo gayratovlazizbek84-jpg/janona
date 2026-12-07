@@ -16,9 +16,20 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background-color: #0d0e12;
-  border-right: 1px solid var(--border-subtle);
+  background-color: #0b0c10;
+  border-right: 1px solid var(--border-gold);
   overflow: hidden;
+}
+
+.auth-showcase-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 92% 50%;
+  opacity: 0.56;
+  pointer-events: none;
 }
 
 .auth-showcase::before {
@@ -26,9 +37,10 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 20% 18%, rgba(212, 175, 55, 0.14), transparent 46%),
-    radial-gradient(circle at 82% 84%, rgba(212, 175, 55, 0.08), transparent 42%);
+    linear-gradient(100deg, rgba(10, 11, 14, 0.96) 0%, rgba(11, 15, 14, 0.84) 50%, rgba(10, 11, 14, 0.45) 100%),
+    radial-gradient(circle at 20% 18%, rgba(212, 175, 55, 0.16), transparent 46%);
   pointer-events: none;
+  z-index: 1;
 }
 
 .auth-showcase-grid {
@@ -47,7 +59,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  z-index: 1;
+  z-index: 2;
 }
 
 .auth-brand-mark {
@@ -78,7 +90,7 @@
 
 .auth-hero-copy {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   max-width: 480px;
 }
 
@@ -117,7 +129,7 @@
 
 .auth-pillars {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
@@ -126,8 +138,9 @@
 .auth-pillar-card {
   padding: 16px;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(14, 22, 19, 0.78);
+  border: 1px solid rgba(223, 185, 91, 0.24);
+  backdrop-filter: blur(8px);
 }
 
 .auth-pillar-value {

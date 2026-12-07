@@ -51,7 +51,7 @@ export default function App() {
   }, [state]);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', state.settings.theme || 'obsidian-gold');
+    document.documentElement.setAttribute('data-theme', state.settings.theme || 'janona-emerald');
     document.title = `${state.settings.restaurantName} — VIP Restaurant Club`;
   }, [state.settings.theme, state.settings.restaurantName]);
 

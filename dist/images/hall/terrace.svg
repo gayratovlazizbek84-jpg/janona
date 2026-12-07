@@ -1,0 +1,28 @@
+<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Terrace Dining Table">
+  <defs>
+    <linearGradient id="terraceSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1526" />
+      <stop offset="65%" stop-color="#152740" />
+      <stop offset="100%" stop-color="#0d1118" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#terraceSky)" />
+  <!-- String lights & stars -->
+  <path d="M0 44 Q 160 88 320 48 T 640 52" fill="none" stroke="#d4af37" stroke-opacity="0.45" stroke-width="1.5" />
+  <g fill="#fef08a">
+    <circle cx="80" cy="60" r="4" /><circle cx="160" cy="68" r="4.5" /><circle cx="240" cy="62" r="4" />
+    <circle cx="320" cy="48" r="5" /><circle cx="420" cy="44" r="4" /><circle cx="520" cy="52" r="4.5" />
+  </g>
+  <!-- Distant skyline -->
+  <g fill="#0b1322" stroke="#60a5fa" stroke-opacity="0.18">
+    <rect x="60" y="148" width="46" height="86" /><rect x="130" y="118" width="52" height="116" />
+    <rect x="260" y="106" width="56" height="128" /><rect x="430" y="128" width="54" height="106" />
+  </g>
+  <!-- Glass terrace balustrade -->
+  <rect x="0" y="216" width="640" height="24" fill="rgba(255,255,255,0.06)" stroke="#d4af37" stroke-opacity="0.32" />
+  <!-- Terrace floor & warm table -->
+  <polygon points="0,360 640,360 590,240 50,240" fill="#10131a" />
+  <ellipse cx="320" cy="282" rx="112" ry="28" fill="#1d2029" stroke="#d4af37" stroke-opacity="0.72" stroke-width="2" />
+  <rect x="310" y="246" width="20" height="24" rx="4" fill="#d4af37" fill-opacity="0.35" stroke="#ebd078" />
+  <circle cx="320" cy="256" r="6" fill="#fef08a" />
+</svg>
