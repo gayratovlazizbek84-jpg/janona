@@ -534,6 +534,12 @@ export function createSeedData() {
       { id: 'tbl-8', number: 'Table #8', zone: 'Lounge Bar', capacity: 2, status: 'Cleaning', imageUrl: '/images/hall/lounge-bar.svg', customerId: '', orderItems: [] },
       { id: 'tbl-9', number: 'Table #9', zone: 'VIP Alcove', capacity: 6, status: 'Available', imageUrl: '/images/hall/vip-alcove.svg', customerId: '', orderItems: [] }
     ],
+    posOrders: [
+      { id: 'ord-14589', orderNumber: '#14589', guestName: 'Alisher Usmanov', time: '11:30 AM', orderType: 'VIP Room', location: 'PR-01', progress: 85, elapsed: '24:25', total: 1930000, status: 'Active' },
+      { id: 'ord-56998', orderNumber: '#56998', guestName: 'Malika Rakhimova', time: '11:45 AM', orderType: 'Take Away', location: 'Counter', progress: 45, elapsed: '14:12', total: 1120000, status: 'Active' },
+      { id: 'ord-65698', orderNumber: '#65698', guestName: 'Sardorbek Tursunov', time: '12:10 PM', orderType: 'Dine In', location: 'Table #1', progress: 72, elapsed: '33:46', total: 3320000, status: 'Active' },
+      { id: 'ord-96589', orderNumber: '#96589', guestName: 'Dilnoza Azizova', time: '12:25 PM', orderType: 'Table', location: 'Table #5', progress: 60, elapsed: '18:05', total: 1070000, status: 'Active' }
+    ],
     menuItems: [
       { id: 'menu-1', name: 'Black Truffle Burrata', category: 'Starters', price: 240000, prepTime: 12, available: true, isChefSpecial: true, imageUrl: '/images/menu/burrata.jpg', description: 'Creamy Pugliese burrata with shaved Perigord truffle and aged balsamic.' },
       { id: 'menu-2', name: 'Caspian Beluga Tartare', category: 'Starters', price: 480000, prepTime: 15, available: true, isChefSpecial: true, imageUrl: '/images/menu/tartare.jpg', description: 'Hand-cut yellowfin tuna with Caspian caviar and warm brioche.' },

@@ -85,6 +85,7 @@ export function loadAppState() {
       rooms: mergedRooms,
       hallTables: mergedHallTables,
       menuItems: mergedMenuItems,
+      posOrders: Array.isArray(parsed.posOrders) ? parsed.posOrders : fallback.posOrders,
       settings: {
         ...fallback.settings,
         ...rawSettings,

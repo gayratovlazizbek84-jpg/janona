@@ -573,10 +573,11 @@ export default function App() {
     }));
   };
 
-  const handlePlaceMenuOrder = ({ items, customerId, guestName, locationId, orderType, grandTotal }) => {
+  const handlePlaceMenuOrder = ({ orderNumber, items, customerId, guestName, locationId, orderType, grandTotal }) => {
     const matchedTable = (state.hallTables || []).find((tb) => tb.id === locationId);
     const matchedRoom = state.rooms.find((rm) => rm.id === locationId);
-    const isDineInTable = Boolean(matchedTable) && !String(orderType).toLowerCase().includes('takeaway');
+    const isDineInTable = Boolean(matchedTable) && !String(orderType).toLowerCase().includes('take');
+    const nowTime = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
 
     setState((prev) => {
       let nextHallTables = prev.hallTables || [];
@@ -622,13 +623,26 @@ export default function App() {
         ? matchedRoom.name
         : orderType;
 
+      const newRecent = {
+        id: generateId('ord'),
+        orderNumber: orderNumber || `#${57000 + (prev.posOrders || []).length}`,
+        guestName,
+        time: nowTime,
+        orderType,
+        location: targetLabel,
+        progress: 35,
+        total: grandTotal,
+        status: 'Active'
+      };
+
       return {
         ...prev,
         hallTables: nextHallTables,
         transactions: nextTransactions,
+        posOrders: [newRecent, ...(prev.posOrders || [])].slice(0, 12),
         activities: logActivity(
           prev,
-          `POS Order (${targetLabel}) for ${guestName}: ${formatMoney(grandTotal, prev.settings.currency)}.`,
+          `POS Order ${newRecent.orderNumber} (${targetLabel}) for ${guestName}: ${formatMoney(grandTotal, prev.settings.currency)}.`,
           isDineInTable ? 'service' : 'payment'
         )
       };
@@ -639,6 +653,28 @@ export default function App() {
       t('menu.orderSummary'),
       `${guestName} — ${formatMoney(grandTotal, state.settings.currency)}`
     );
+  };
+
+  const handleSaveDraftOrder = ({ orderNumber, guestName, orderType, location, total }) => {
+    const nowTime = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    setState((prev) => ({
+      ...prev,
+      posOrders: [
+        {
+          id: generateId('ord'),
+          orderNumber,
+          guestName,
+          time: nowTime,
+          orderType,
+          location,
+          progress: 20,
+          total,
+          status: 'Draft'
+        },
+        ...(prev.posOrders || [])
+      ].slice(0, 12)
+    }));
+    notify('info', t('menu.draftBtn'), `${orderNumber} saved as draft.`);
   };
 
   // Settings handlers
@@ -743,10 +779,12 @@ export default function App() {
           <MenuPage
             state={state}
             t={t}
+            onNavigate={setActivePage}
             onSaveMenuItem={handleSaveMenuItem}
             onDeleteMenuItem={handleDeleteMenuItem}
             onToggleMenuAvailability={handleToggleMenuAvailability}
             onPlaceMenuOrder={handlePlaceMenuOrder}
+            onSaveDraftOrder={handleSaveDraftOrder}
           />
         )}
         {activePage === 'customers' && (
