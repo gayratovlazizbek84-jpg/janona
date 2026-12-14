@@ -60,7 +60,7 @@ export default function LoginPage({
 
   const fillDemoCredentials = () => {
     setIdentifier('admin');
-    setPassword('Admin123!');
+    setPassword('admin123');
     setErrors({});
     setAuthError('');
   };
@@ -187,8 +187,8 @@ export default function LoginPage({
 
           <div className="auth-demo-box">
             <div className="auth-demo-meta">
-              <div><strong>{t('auth.demoAdmin')}:</strong> admin / admin@janonaclub.uz</div>
-              <div><strong>{t('auth.password')}:</strong> Admin123!</div>
+              <div><strong>{t('auth.demoAdmin')}:</strong> admin</div>
+              <div><strong>{t('auth.password')}:</strong> admin123</div>
             </div>
             <button type="button" className="btn btn-secondary btn-sm" onClick={fillDemoCredentials}>
               {t('auth.autoFill')}

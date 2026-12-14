@@ -99,7 +99,7 @@ export function createSeedData() {
         username: 'admin',
         email: 'admin@janonaclub.uz',
         phone: '+998 90 123 45 67',
-        password: 'Admin123!',
+        password: 'admin123',
         role: 'Super Admin',
         status: 'Active'
       },

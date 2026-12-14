@@ -25,6 +25,7 @@ import {
   saveAppState,
   saveAuthSession
 } from './data/storage';
+import { fetchCloudState, saveCloudState } from './data/supabase';
 import { formatMoney, generateId } from './data/formatters';
 import { getTodayISO } from './data/seedData';
 import { createTranslator } from './data/translations';
@@ -51,7 +52,24 @@ export default function App() {
   const t = useMemo(() => createTranslator(language), [language]);
 
   useEffect(() => {
+    let active = true;
+    fetchCloudState().then((cloud) => {
+      if (active && cloud && Array.isArray(cloud.customers)) {
+        setState((prev) => ({
+          ...prev,
+          ...cloud,
+          settings: { ...prev.settings, ...(cloud.settings || {}) }
+        }));
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
     saveAppState(state);
+    saveCloudState(state);
   }, [state]);
 
   useEffect(() => {
