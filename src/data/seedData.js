@@ -524,13 +524,13 @@ export function createSeedData() {
       { id: 'vis-6', customerId: 'cust-7', date: twoDaysAgo, roomName: 'Emerald Atrium', guests: 16, notes: 'Corporate dinner with acoustic ambiance.' }
     ],
     hallTables: [
-      { id: 'tbl-1', number: 'Table #1', zone: 'Main Hall', capacity: 4, status: 'Occupied', imageUrl: '/images/janona-interior.jpg', customerId: 'cust-1', orderItems: [{ menuItemId: 'menu-3', qty: 2 }, { menuItemId: 'menu-7', qty: 2 }] },
-      { id: 'tbl-2', number: 'Table #2', zone: 'Main Hall', capacity: 2, status: 'Available', imageUrl: '/images/janona-interior.jpg', customerId: '', orderItems: [] },
-      { id: 'tbl-3', number: 'Table #3', zone: 'Main Hall', capacity: 6, status: 'Reserved', imageUrl: '/images/janona-interior.jpg', customerId: 'cust-2', orderItems: [] },
-      { id: 'tbl-4', number: 'Table #4', zone: 'Main Hall', capacity: 4, status: 'Available', imageUrl: '/images/janona-interior.jpg', customerId: '', orderItems: [] },
-      { id: 'tbl-5', number: 'Table #5', zone: 'VIP Alcove', capacity: 6, status: 'Occupied', imageUrl: '/images/hall/vip-alcove.svg', customerId: 'cust-4', orderItems: [{ menuItemId: 'menu-4', qty: 1 }, { menuItemId: 'menu-8', qty: 2 }] },
+      { id: 'tbl-1', number: 'Table #1', zone: 'Main Hall', capacity: 4, status: 'Occupied', imageUrl: '/images/hall/table-modern-1.jpg', customerId: 'cust-1', orderItems: [{ menuItemId: 'menu-3', qty: 2 }, { menuItemId: 'menu-7', qty: 2 }] },
+      { id: 'tbl-2', number: 'Table #2', zone: 'Main Hall', capacity: 2, status: 'Available', imageUrl: '/images/hall/table-modern-2.jpg', customerId: '', orderItems: [] },
+      { id: 'tbl-3', number: 'Table #3', zone: 'Main Hall', capacity: 6, status: 'Reserved', imageUrl: '/images/hall/table-modern-3.jpg', customerId: 'cust-2', orderItems: [] },
+      { id: 'tbl-4', number: 'Table #4', zone: 'Main Hall', capacity: 4, status: 'Available', imageUrl: '/images/rooms/sovereign-salon.jpg', customerId: '', orderItems: [] },
+      { id: 'tbl-5', number: 'Table #5', zone: 'VIP Alcove', capacity: 6, status: 'Occupied', imageUrl: '/images/rooms/emerald-atrium.jpg', customerId: 'cust-4', orderItems: [{ menuItemId: 'menu-4', qty: 1 }, { menuItemId: 'menu-8', qty: 2 }] },
       { id: 'tbl-6', number: 'Table #6', zone: 'Terrace', capacity: 4, status: 'Available', imageUrl: '/images/hall/terrace.svg', customerId: '', orderItems: [] },
-      { id: 'tbl-7', number: 'Table #7', zone: 'Terrace', capacity: 8, status: 'Reserved', imageUrl: '/images/hall/terrace.svg', customerId: 'cust-3', orderItems: [] },
+      { id: 'tbl-7', number: 'Table #7', zone: 'Terrace', capacity: 8, status: 'Reserved', imageUrl: '/images/rooms/amber-penthouse.svg', customerId: 'cust-3', orderItems: [] },
       { id: 'tbl-8', number: 'Table #8', zone: 'Lounge Bar', capacity: 2, status: 'Cleaning', imageUrl: '/images/hall/lounge-bar.svg', customerId: '', orderItems: [] },
       { id: 'tbl-9', number: 'Table #9', zone: 'VIP Alcove', capacity: 6, status: 'Available', imageUrl: '/images/hall/vip-alcove.svg', customerId: '', orderItems: [] }
     ],

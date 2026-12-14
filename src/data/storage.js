@@ -70,12 +70,18 @@ export function loadAppState() {
 
     const mergedHallTables = Array.isArray(parsed.hallTables)
       ? parsed.hallTables.map((tb) => {
-          if (tb.imageUrl && tb.imageUrl !== '/images/hall/main-hall.svg') return tb;
           const seedMatch = fallback.hallTables.find((s) => s.id === tb.id);
-          return {
-            ...tb,
-            imageUrl: seedMatch?.imageUrl || zoneImageFallback[tb.zone] || '/images/janona-interior.jpg'
-          };
+          if (
+            !tb.imageUrl ||
+            tb.imageUrl === '/images/hall/main-hall.svg' ||
+            tb.imageUrl === '/images/janona-interior.jpg'
+          ) {
+            return {
+              ...tb,
+              imageUrl: seedMatch?.imageUrl || zoneImageFallback[tb.zone] || '/images/hall/table-modern-1.jpg'
+            };
+          }
+          return tb;
         })
       : fallback.hallTables;
 
