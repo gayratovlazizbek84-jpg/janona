@@ -12,14 +12,8 @@ const NAV_GROUPS = [
       { id: 'menu', icon: 'utensils' },
       { id: 'reservations', icon: 'reservations' },
       { id: 'rooms', icon: 'rooms' },
-      { id: 'services', icon: 'services' }
-    ]
-  },
-  {
-    groupKey: 'clientele',
-    items: [
-      { id: 'customers', icon: 'customers' },
-      { id: 'memberships', icon: 'membership' }
+      { id: 'services', icon: 'services' },
+      { id: 'customers', icon: 'customers' }
     ]
   },
   {
