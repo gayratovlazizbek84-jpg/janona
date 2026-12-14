@@ -45,7 +45,10 @@ export default function App() {
   const [toasts, setToasts] = useState([]);
   const [preselectRoomId, setPreselectRoomId] = useState(null);
   const [openNewReservationTrigger, setOpenNewReservationTrigger] = useState(false);
-  const [clientScreenMode, setClientScreenMode] = useState(false);
+  const [clientScreenMode] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return window.location.search.includes('mode=client') || window.location.hash === '#client';
+  });
   const [staffScreenMode, setStaffScreenMode] = useState(false);
 
   const language = state.settings.language || 'uz';
@@ -812,6 +815,31 @@ export default function App() {
     setActivePage('reservations');
   };
 
+  if (clientScreenMode) {
+    return (
+      <>
+        <ClientPortalPage
+          state={state}
+          language={language}
+          onChangeLanguage={handleChangeLanguage}
+          t={t}
+          onPlaceClientOrder={(payload) =>
+            handlePlaceMenuOrder({
+              ...payload,
+              orderType: 'Dine In'
+            })
+          }
+          onClientBookTable={handleClientBookTable}
+          onRequestBill={handleRequestBill}
+        />
+        <ToastContainer
+          toasts={toasts}
+          onDismiss={(id) => setToasts((prev) => prev.filter((tItem) => tItem.id !== id))}
+        />
+      </>
+    );
+  }
+
   if (!session) {
     return (
       <>
@@ -852,31 +880,6 @@ export default function App() {
     customers: state.customers.length,
     adminPanel: state.users.length
   };
-
-  if (clientScreenMode) {
-    return (
-      <>
-        <ClientPortalPage
-          state={state}
-          language={language}
-          onChangeLanguage={handleChangeLanguage}
-          t={t}
-          onPlaceClientOrder={(payload) =>
-            handlePlaceMenuOrder({
-              ...payload,
-              orderType: 'Dine In'
-            })
-          }
-          onClientBookTable={handleClientBookTable}
-          onRequestBill={handleRequestBill}
-        />
-        <ToastContainer
-          toasts={toasts}
-          onDismiss={(id) => setToasts((prev) => prev.filter((tItem) => tItem.id !== id))}
-        />
-      </>
-    );
-  }
 
   if (staffScreenMode) {
     return (

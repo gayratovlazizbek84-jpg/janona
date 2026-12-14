@@ -245,10 +245,6 @@ export default function AppLayout({
               <Icon name="customers" size={15} />
               <span>Ishchilar ekrani</span>
             </button>
-            <button type="button" className="btn btn-secondary btn-sm" onClick={onOpenClientScreen}>
-              <Icon name="eye" size={15} />
-              <span>{t('nav.clientScreen')}</span>
-            </button>
             <button type="button" className="btn btn-primary btn-sm" onClick={onQuickReserve}>
               <Icon name="plus" size={15} />
               <span>{t('common.newReservation')}</span>

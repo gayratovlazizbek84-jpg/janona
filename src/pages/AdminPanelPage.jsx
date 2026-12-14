@@ -42,11 +42,11 @@ export default function AdminPanelPage({
 
   const handleUnlock = (e) => {
     e.preventDefault();
-    if (pinInput.trim() === '12345') {
+    if (pinInput.trim() === '123456') {
       setIsUnlocked(true);
       setPinError('');
     } else {
-      setPinError("Noto'g'ri parol! Admin panel paroli: 12345");
+      setPinError("Noto'g'ri parol! Admin panel paroli: 123456");
     }
   };
 
