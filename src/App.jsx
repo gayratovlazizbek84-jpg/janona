@@ -14,6 +14,8 @@ import ReportsPage from './pages/ReportsPage';
 import AdminPanelPage from './pages/AdminPanelPage';
 import HallPage from './pages/HallPage';
 import MenuPage from './pages/MenuPage';
+import ClientPortalPage from './pages/ClientPortalPage';
+import StaffPortalPage from './pages/StaffPortalPage';
 import SettingsPage from './pages/SettingsPage';
 import {
   clearAuthSession,
@@ -42,6 +44,8 @@ export default function App() {
   const [toasts, setToasts] = useState([]);
   const [preselectRoomId, setPreselectRoomId] = useState(null);
   const [openNewReservationTrigger, setOpenNewReservationTrigger] = useState(false);
+  const [clientScreenMode, setClientScreenMode] = useState(false);
+  const [staffScreenMode, setStaffScreenMode] = useState(false);
 
   const language = state.settings.language || 'uz';
   const t = useMemo(() => createTranslator(language), [language]);
@@ -677,6 +681,96 @@ export default function App() {
     notify('info', t('menu.draftBtn'), `${orderNumber} saved as draft.`);
   };
 
+  const handleClientBookTable = ({ guestName, guestPhone, tableId, date, time, guests, notes }) => {
+    const table = (state.hallTables || []).find((tb) => tb.id === tableId);
+    setState((prev) => ({
+      ...prev,
+      hallTables: (prev.hallTables || []).map((tb) =>
+        tb.id === tableId ? { ...tb, status: 'Reserved' } : tb
+      ),
+      activities: logActivity(
+        prev,
+        `Client Booking: ${guestName} (${guestPhone}) reserved ${table?.number || 'Table'} on ${date} at ${time} (${guests} guests). ${notes ? `Note: ${notes}` : ''}`,
+        'reservation'
+      )
+    }));
+    notify('success', t('nav.reservations'), `${table?.number || 'Table'} — ${guestName}`);
+  };
+
+  const handleRequestBill = ({ tableId, tableNumber, guestName, amount }) => {
+    const d = new Date();
+    const createdAt = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    setState((prev) => ({
+      ...prev,
+      billRequests: [
+        {
+          id: generateId('bill'),
+          tableId,
+          tableNumber,
+          guestName,
+          amount,
+          status: 'PendingAdmin',
+          createdAt
+        },
+        ...(prev.billRequests || [])
+      ],
+      activities: logActivity(
+        prev,
+        `Hisob so'rovi: ${guestName} (${tableNumber}) — ${formatMoney(amount, prev.settings.currency)}.`,
+        'payment'
+      )
+    }));
+    notify('info', 'Hisob so‘rovi', `${tableNumber} adminga yuborildi.`);
+  };
+
+  const handleDispatchBillToStaff = (billId) => {
+    const req = (state.billRequests || []).find((b) => b.id === billId);
+    setState((prev) => ({
+      ...prev,
+      billRequests: (prev.billRequests || []).map((b) =>
+        b.id === billId ? { ...b, status: 'SentToStaff' } : b
+      ),
+      activities: logActivity(
+        prev,
+        `Admin ${req?.tableNumber || 'stol'} hisobini ishchilarga yetkazdi.`,
+        'admin'
+      )
+    }));
+    notify('success', 'Ishchilarga yetkazildi', `${req?.tableNumber} topshirig‘i yuborildi.`);
+  };
+
+  const handleCompleteBillByStaff = (billId) => {
+    const req = (state.billRequests || []).find((b) => b.id === billId);
+    if (!req) return;
+    setState((prev) => ({
+      ...prev,
+      billRequests: (prev.billRequests || []).map((b) =>
+        b.id === billId ? { ...b, status: 'Completed' } : b
+      ),
+      transactions: [
+        {
+          id: generateId('tx'),
+          customerId: prev.customers[0]?.id || '',
+          reservationId: '',
+          amount: Number(req.amount) || 0,
+          method: 'Cash (UZS)',
+          date: getTodayISO(),
+          notes: `${req.tableNumber} (${req.guestName}) — ishchi tomonidan yopildi`
+        },
+        ...prev.transactions
+      ],
+      hallTables: (prev.hallTables || []).map((tb) =>
+        tb.id === req.tableId ? { ...tb, orderItems: [], status: 'Cleaning', customerId: '' } : tb
+      ),
+      activities: logActivity(
+        prev,
+        `To'lov qabul qilindi: ${req.tableNumber} (${formatMoney(req.amount, prev.settings.currency)}).`,
+        'payment'
+      )
+    }));
+    notify('success', 'To‘lov qabul qilindi', `${req.tableNumber} hisobi yopildi.`);
+  };
+
   // Settings handlers
   const handleSaveSettings = (nextSettings) => {
     setState((prev) => ({
@@ -741,6 +835,49 @@ export default function App() {
     adminPanel: state.users.length
   };
 
+  if (clientScreenMode) {
+    return (
+      <>
+        <ClientPortalPage
+          state={state}
+          language={language}
+          onChangeLanguage={handleChangeLanguage}
+          t={t}
+          onPlaceClientOrder={(payload) =>
+            handlePlaceMenuOrder({
+              ...payload,
+              orderType: 'Dine In'
+            })
+          }
+          onClientBookTable={handleClientBookTable}
+          onRequestBill={handleRequestBill}
+        />
+        <ToastContainer
+          toasts={toasts}
+          onDismiss={(id) => setToasts((prev) => prev.filter((tItem) => tItem.id !== id))}
+        />
+      </>
+    );
+  }
+
+  if (staffScreenMode) {
+    return (
+      <>
+        <StaffPortalPage
+          state={state}
+          language={language}
+          onChangeLanguage={handleChangeLanguage}
+          onExitStaffScreen={() => setStaffScreenMode(false)}
+          onCompleteBillByStaff={handleCompleteBillByStaff}
+        />
+        <ToastContainer
+          toasts={toasts}
+          onDismiss={(id) => setToasts((prev) => prev.filter((tItem) => tItem.id !== id))}
+        />
+      </>
+    );
+  }
+
   return (
     <>
       <AppLayout
@@ -751,6 +888,8 @@ export default function App() {
         onLogout={handleLogout}
         badges={badges}
         onQuickReserve={() => triggerNewReservation(null)}
+        onOpenClientScreen={() => setClientScreenMode(true)}
+        onOpenStaffScreen={() => setStaffScreenMode(true)}
         language={language}
         onChangeLanguage={handleChangeLanguage}
         t={t}
@@ -857,6 +996,7 @@ export default function App() {
             onClearActivities={handleClearActivities}
             onExportBackup={handleExportBackup}
             onImportBackup={handleImportBackup}
+            onDispatchBillToStaff={handleDispatchBillToStaff}
           />
         )}
         {activePage === 'settings' && (

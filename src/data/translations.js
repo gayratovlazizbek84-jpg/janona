@@ -44,12 +44,13 @@ export const TRANSLATIONS = {
       reservations: 'Bronlar',
       rooms: 'VIP xonalar',
       services: 'VIP xizmatlar',
-      customers: 'VIP mijozlar',
+      customers: 'Boy mijozlar',
       memberships: "A'zolik darajalari",
       finance: "To'lovlar va moliya",
-      reports: 'Hisobotlar va tahlil',
+      reports: 'Hisobotlar',
       adminPanel: 'Admin panel',
-      settings: 'Sozlamalar'
+      settings: 'Sozlamalar',
+      clientScreen: 'Mijozlar ekrani'
     },
     pageMeta: {
       dashboard: {
@@ -169,7 +170,7 @@ export const TRANSLATIONS = {
       bookingsSuffix: 'ta bron'
     },
     customers: {
-      heading: 'VIP Mijozlar Ro‘yxati',
+      heading: 'Boy Mijozlar Ro‘yxati',
       desc: 'Gold, Platinum va Diamond darajadagi mijozlarni qo‘shish, tahrirlash va tarixini ko‘rish.',
       addBtn: 'VIP mijoz qo‘shish',
       searchPh: 'Ism, telefon, email yoki VIP ID bo‘yicha qidirish...',
@@ -407,12 +408,13 @@ export const TRANSLATIONS = {
       reservations: 'Бронирования',
       rooms: 'VIP-залы',
       services: 'VIP-услуги',
-      customers: 'VIP-клиенты',
+      customers: 'Богатые клиенты',
       memberships: 'Уровни членства',
       finance: 'Финансы и платежи',
-      reports: 'Отчёты и аналитика',
+      reports: 'Отчёты',
       adminPanel: 'Админ панель',
-      settings: 'Настройки'
+      settings: 'Настройки',
+      clientScreen: 'Экран клиента'
     },
     pageMeta: {
       dashboard: {
@@ -532,7 +534,7 @@ export const TRANSLATIONS = {
       bookingsSuffix: 'броней'
     },
     customers: {
-      heading: 'Реестр VIP-клиентов',
+      heading: 'Реестр богатых клиентов',
       desc: 'Добавление, редактирование и полная история визитов, броней и оплат.',
       addBtn: 'Добавить VIP-клиента',
       searchPh: 'Поиск по имени, телефону, email или VIP ID...',
@@ -770,12 +772,13 @@ export const TRANSLATIONS = {
       reservations: 'Reservations',
       rooms: 'Private Rooms',
       services: 'Exclusive Services',
-      customers: 'VIP Customers',
+      customers: 'Wealthy Clients',
       memberships: 'Memberships',
       finance: 'Payments & Finance',
-      reports: 'Reports & Analytics',
+      reports: 'Reports',
       adminPanel: 'Admin Panel',
-      settings: 'Settings'
+      settings: 'Settings',
+      clientScreen: 'Client Screen'
     },
     pageMeta: {
       dashboard: {
@@ -895,7 +898,7 @@ export const TRANSLATIONS = {
       bookingsSuffix: 'bookings'
     },
     customers: {
-      heading: 'VIP Clientele Registry',
+      heading: 'Wealthy Clients Registry',
       desc: 'Add, edit, search, and inspect complete visit, reservation, and spending histories.',
       addBtn: 'Add VIP Customer',
       searchPh: 'Search by name, phone, email, or VIP ID...',

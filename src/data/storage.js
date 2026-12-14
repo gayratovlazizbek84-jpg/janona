@@ -73,7 +73,7 @@ export function loadAppState() {
           const seedMatch = fallback.hallTables.find((s) => s.id === tb.id);
           if (
             !tb.imageUrl ||
-            tb.imageUrl === '/images/hall/main-hall.svg' ||
+            tb.imageUrl.endsWith('.svg') ||
             tb.imageUrl === '/images/janona-interior.jpg'
           ) {
             return {
@@ -92,6 +92,7 @@ export function loadAppState() {
       hallTables: mergedHallTables,
       menuItems: mergedMenuItems,
       posOrders: Array.isArray(parsed.posOrders) ? parsed.posOrders : fallback.posOrders,
+      billRequests: Array.isArray(parsed.billRequests) ? parsed.billRequests : fallback.billRequests,
       settings: {
         ...fallback.settings,
         ...rawSettings,

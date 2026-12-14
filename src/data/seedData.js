@@ -529,16 +529,19 @@ export function createSeedData() {
       { id: 'tbl-3', number: 'Table #3', zone: 'Main Hall', capacity: 6, status: 'Reserved', imageUrl: '/images/hall/table-modern-3.jpg', customerId: 'cust-2', orderItems: [] },
       { id: 'tbl-4', number: 'Table #4', zone: 'Main Hall', capacity: 4, status: 'Available', imageUrl: '/images/rooms/sovereign-salon.jpg', customerId: '', orderItems: [] },
       { id: 'tbl-5', number: 'Table #5', zone: 'VIP Alcove', capacity: 6, status: 'Occupied', imageUrl: '/images/rooms/emerald-atrium.jpg', customerId: 'cust-4', orderItems: [{ menuItemId: 'menu-4', qty: 1 }, { menuItemId: 'menu-8', qty: 2 }] },
-      { id: 'tbl-6', number: 'Table #6', zone: 'Terrace', capacity: 4, status: 'Available', imageUrl: '/images/hall/terrace.svg', customerId: '', orderItems: [] },
-      { id: 'tbl-7', number: 'Table #7', zone: 'Terrace', capacity: 8, status: 'Reserved', imageUrl: '/images/rooms/amber-penthouse.svg', customerId: 'cust-3', orderItems: [] },
-      { id: 'tbl-8', number: 'Table #8', zone: 'Lounge Bar', capacity: 2, status: 'Cleaning', imageUrl: '/images/hall/lounge-bar.svg', customerId: '', orderItems: [] },
-      { id: 'tbl-9', number: 'Table #9', zone: 'VIP Alcove', capacity: 6, status: 'Available', imageUrl: '/images/hall/vip-alcove.svg', customerId: '', orderItems: [] }
+      { id: 'tbl-6', number: 'Table #6', zone: 'Terrace', capacity: 4, status: 'Available', imageUrl: '/images/hall/table-6.jpg', customerId: '', orderItems: [] },
+      { id: 'tbl-7', number: 'Table #7', zone: 'Terrace', capacity: 8, status: 'Reserved', imageUrl: '/images/hall/table-7.jpg', customerId: 'cust-3', orderItems: [] },
+      { id: 'tbl-8', number: 'Table #8', zone: 'Lounge Bar', capacity: 2, status: 'Cleaning', imageUrl: '/images/hall/table-8.jpg', customerId: '', orderItems: [] },
+      { id: 'tbl-9', number: 'Table #9', zone: 'VIP Alcove', capacity: 6, status: 'Available', imageUrl: '/images/hall/table-9.jpg', customerId: '', orderItems: [] }
     ],
     posOrders: [
       { id: 'ord-14589', orderNumber: '#14589', guestName: 'Alisher Usmanov', time: '11:30 AM', orderType: 'VIP Room', location: 'PR-01', progress: 85, elapsed: '24:25', total: 1930000, status: 'Active' },
       { id: 'ord-56998', orderNumber: '#56998', guestName: 'Malika Rakhimova', time: '11:45 AM', orderType: 'Take Away', location: 'Counter', progress: 45, elapsed: '14:12', total: 1120000, status: 'Active' },
       { id: 'ord-65698', orderNumber: '#65698', guestName: 'Sardorbek Tursunov', time: '12:10 PM', orderType: 'Dine In', location: 'Table #1', progress: 72, elapsed: '33:46', total: 3320000, status: 'Active' },
       { id: 'ord-96589', orderNumber: '#96589', guestName: 'Dilnoza Azizova', time: '12:25 PM', orderType: 'Table', location: 'Table #5', progress: 60, elapsed: '18:05', total: 1070000, status: 'Active' }
+    ],
+    billRequests: [
+      { id: 'bill-1', tableId: 'tbl-1', tableNumber: 'Table #1', guestName: 'Alisher Usmanov', amount: 3320000, status: 'PendingAdmin', createdAt: '12:05' }
     ],
     menuItems: [
       { id: 'menu-1', name: 'Black Truffle Burrata', category: 'Starters', price: 240000, prepTime: 12, available: true, isChefSpecial: true, imageUrl: '/images/menu/burrata.jpg', description: 'Creamy Pugliese burrata with shaved Perigord truffle and aged balsamic.' },

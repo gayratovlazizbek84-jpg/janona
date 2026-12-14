@@ -25,7 +25,8 @@ export default function AdminPanelPage({
   onToggleAdminStatus,
   onClearActivities,
   onExportBackup,
-  onImportBackup
+  onImportBackup,
+  onDispatchBillToStaff
 }) {
   const [search, setSearch] = useState('');
   const [logFilter, setLogFilter] = useState('ALL');
@@ -35,6 +36,19 @@ export default function AdminPanelPage({
   const [errors, setErrors] = useState({});
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [confirmClearLog, setConfirmClearLog] = useState(false);
+  const [isUnlocked, setIsUnlocked] = useState(false);
+  const [pinInput, setPinInput] = useState('');
+  const [pinError, setPinError] = useState('');
+
+  const handleUnlock = (e) => {
+    e.preventDefault();
+    if (pinInput.trim() === '12345') {
+      setIsUnlocked(true);
+      setPinError('');
+    } else {
+      setPinError("Noto'g'ri parol! Admin panel paroli: 12345");
+    }
+  };
 
   const stats = useMemo(() => {
     const activeAdmins = state.users.filter((u) => (u.status || 'Active') === 'Active').length;
@@ -136,6 +150,49 @@ export default function AdminPanelPage({
     e.target.value = '';
   };
 
+  if (!isUnlocked) {
+    return (
+      <div className="page-stack" style={{ alignItems: 'center', justifyContent: 'center', minHeight: '62vh' }}>
+        <div className="panel" style={{ width: '100%', maxWidth: 420, padding: 28, border: '1px solid var(--border-gold)' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 10, marginBottom: 20 }}>
+            <div className="luxury-banner-emblem">
+              <Icon name="lock" size={24} />
+            </div>
+            <h2 className="panel-title" style={{ fontSize: '1.55rem' }}>{t('nav.adminPanel')}</h2>
+            <p className="panel-subtitle">Admin panelga kirish uchun parolni kiriting</p>
+          </div>
+
+          {pinError && (
+            <div className="auth-alert error" role="alert">
+              <Icon name="alert" size={16} />
+              <span>{pinError}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleUnlock} className="auth-form">
+            <div className="form-field">
+              <label className="form-label">Admin Parol</label>
+              <input
+                type="password"
+                className="form-control"
+                placeholder="•••••"
+                value={pinInput}
+                onChange={(e) => {
+                  setPinInput(e.target.value);
+                  if (pinError) setPinError('');
+                }}
+                autoFocus
+              />
+            </div>
+            <button type="submit" className="btn btn-gold-gradient" style={{ width: '100%', padding: '11px' }}>
+              Kirish
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="page-stack">
       <div className="section-header-row">
@@ -180,6 +237,78 @@ export default function AdminPanelPage({
           <div className="kpi-value tabular-nums">{stats.auditEvents}</div>
         </div>
       </section>
+
+      {/* Mijozlardan Hisob So'rovlari (Bill Requests -> Dispatch to Staff) */}
+      <div className="panel" style={{ borderColor: 'var(--border-gold)' }}>
+        <div className="panel-header">
+          <div>
+            <h2 className="panel-title">Mijozlardan Hisob (Shot) So‘rovlari</h2>
+            <p className="panel-subtitle">Mijoz shotni so‘raganda shu yerda ko‘rinadi — ishchilarga yetkazing</p>
+          </div>
+        </div>
+        <div className="panel-body">
+          {(state.billRequests || []).length === 0 ? (
+            <p className="table-sub-text">Hozircha hisob so‘rovlari yo‘q.</p>
+          ) : (
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Stol</th>
+                    <th>Mijoz</th>
+                    <th>Summa</th>
+                    <th>Vaqt</th>
+                    <th>Holati</th>
+                    <th style={{ textAlign: 'right' }}>Amal</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(state.billRequests || []).map((req) => (
+                    <tr key={req.id}>
+                      <td className="table-primary-text">{req.tableNumber}</td>
+                      <td>{req.guestName}</td>
+                      <td className="tabular-nums" style={{ color: 'var(--gold-light)', fontWeight: 700 }}>
+                        {Number(req.amount || 0).toLocaleString('uz-UZ')} UZS
+                      </td>
+                      <td className="tabular-nums">{req.createdAt}</td>
+                      <td>
+                        <span
+                          className={`badge ${
+                            req.status === 'PendingAdmin'
+                              ? 'badge-warning'
+                              : req.status === 'SentToStaff'
+                              ? 'badge-info'
+                              : 'badge-success'
+                          }`}
+                        >
+                          {req.status === 'PendingAdmin'
+                            ? 'Admin kutmoqda'
+                            : req.status === 'SentToStaff'
+                            ? 'Ishchilarga yuborildi'
+                            : 'Yopilgan'}
+                        </span>
+                      </td>
+                      <td style={{ textAlign: 'right' }}>
+                        {req.status === 'PendingAdmin' ? (
+                          <button
+                            type="button"
+                            className="btn btn-gold-gradient btn-sm"
+                            onClick={() => onDispatchBillToStaff(req.id)}
+                          >
+                            Ishchilarga yetkazish
+                          </button>
+                        ) : (
+                          <span className="table-sub-text">—</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </div>
 
       {/* Staff / Admin Users Management */}
       <div className="panel">

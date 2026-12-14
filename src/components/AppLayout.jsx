@@ -11,15 +11,12 @@ const NAV_GROUPS = [
       { id: 'hall', icon: 'hall' },
       { id: 'menu', icon: 'utensils' },
       { id: 'reservations', icon: 'reservations' },
-      { id: 'rooms', icon: 'rooms' },
-      { id: 'services', icon: 'services' },
       { id: 'customers', icon: 'customers' }
     ]
   },
   {
     groupKey: 'treasury',
     items: [
-      { id: 'finance', icon: 'finance' },
       { id: 'reports', icon: 'reports' },
       { id: 'adminPanel', icon: 'shield' },
       { id: 'settings', icon: 'settings' }
@@ -35,6 +32,8 @@ export default function AppLayout({
   onLogout,
   badges,
   onQuickReserve,
+  onOpenClientScreen,
+  onOpenStaffScreen,
   language,
   onChangeLanguage,
   t,
@@ -242,6 +241,14 @@ export default function AppLayout({
               <Icon name="calendar" size={14} />
               <span>{todayFormatted}</span>
             </div>
+            <button type="button" className="btn btn-secondary btn-sm" onClick={onOpenStaffScreen}>
+              <Icon name="customers" size={15} />
+              <span>Ishchilar ekrani</span>
+            </button>
+            <button type="button" className="btn btn-secondary btn-sm" onClick={onOpenClientScreen}>
+              <Icon name="eye" size={15} />
+              <span>{t('nav.clientScreen')}</span>
+            </button>
             <button type="button" className="btn btn-primary btn-sm" onClick={onQuickReserve}>
               <Icon name="plus" size={15} />
               <span>{t('common.newReservation')}</span>
