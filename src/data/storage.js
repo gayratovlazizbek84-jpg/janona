@@ -98,6 +98,7 @@ export function loadAppState() {
       menuItems: mergedMenuItems,
       posOrders: Array.isArray(parsed.posOrders) ? parsed.posOrders : fallback.posOrders,
       billRequests: Array.isArray(parsed.billRequests) ? parsed.billRequests : fallback.billRequests,
+      employees: Array.isArray(parsed.employees) ? parsed.employees : fallback.employees,
       settings: {
         ...fallback.settings,
         ...rawSettings,

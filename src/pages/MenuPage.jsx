@@ -497,7 +497,18 @@ export default function MenuPage({
               {t('menu.orderSummary')} {currentOrderNumber}
             </strong>
           </div>
-          <span className="table-sub-text tabular-nums">{nowTimeLabel}</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span className="table-sub-text tabular-nums">{nowTimeLabel}</span>
+            <button
+              type="button"
+              className="btn-icon"
+              style={{ width: 28, height: 28 }}
+              onClick={() => setReceiptMode('invoice')}
+              title={t('menu.invoiceBtn')}
+            >
+              <Icon name="eye" size={14} />
+            </button>
+          </div>
         </div>
 
         {/* 4 Order Type Pills */}

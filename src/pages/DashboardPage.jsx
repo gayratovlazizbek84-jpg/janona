@@ -82,8 +82,8 @@ export default function DashboardPage({ state, t, onNavigate }) {
   }, [chartPeriod, state.transactions, metrics.dailyRevenue]);
 
   const tableDonutSegments = [
-    { label: 'Band', value: metrics.occupiedTables, color: '#d4af37' },
-    { label: "Bo'sh", value: metrics.freeTables, color: '#6b7280' }
+    { label: t('dashboard.occupiedLabel'), value: metrics.occupiedTables, color: '#d4af37' },
+    { label: t('dashboard.freeLabel'), value: metrics.freeTables, color: '#6b7280' }
   ];
 
   return (
@@ -99,7 +99,7 @@ export default function DashboardPage({ state, t, onNavigate }) {
             <span style={{ color: 'var(--gold-light)' }}>{state.settings.adminFirstName}!</span>
           </h2>
           <p className="dashboard-hero-sub" style={{ borderBottom: 'none' }}>
-            {state.settings.restaurantName} restoran boshqaruv paneliga xush kelibsiz
+            {state.settings.restaurantName} — {t('dashboard.welcomeSub')}
           </p>
         </div>
 
@@ -141,7 +141,7 @@ export default function DashboardPage({ state, t, onNavigate }) {
             <div className="kpi-lux-top">
               <div className="kpi-lux-icon"><Icon name="hall" size={20} /></div>
               <div>
-                <div className="kpi-label">Jami Stollar</div>
+                <div className="kpi-label">{t('dashboard.totalTables')}</div>
                 <div className="kpi-lux-val tabular-nums">{metrics.totalTables}</div>
               </div>
             </div>
@@ -199,7 +199,7 @@ export default function DashboardPage({ state, t, onNavigate }) {
               <div className="kpi-lux-icon" style={{ width: 34, height: 34 }}>
                 <Icon name="reports" size={17} />
               </div>
-              <h2 className="panel-title">Daromad Statistikasi</h2>
+              <h2 className="panel-title">{t('dashboard.revenueStats')}</h2>
             </div>
 
             <div className="filter-pills">
@@ -209,7 +209,7 @@ export default function DashboardPage({ state, t, onNavigate }) {
                 style={{ padding: '5px 12px' }}
                 onClick={() => setChartPeriod('daily')}
               >
-                1 kun
+                {t('dashboard.period1d')}
               </button>
               <button
                 type="button"
@@ -217,7 +217,7 @@ export default function DashboardPage({ state, t, onNavigate }) {
                 style={{ padding: '5px 12px' }}
                 onClick={() => setChartPeriod('weekly')}
               >
-                1 hafta
+                {t('dashboard.period1w')}
               </button>
               <button
                 type="button"
@@ -225,7 +225,7 @@ export default function DashboardPage({ state, t, onNavigate }) {
                 style={{ padding: '5px 12px' }}
                 onClick={() => setChartPeriod('monthly')}
               >
-                1 oy
+                {t('dashboard.period1m')}
               </button>
             </div>
           </div>
@@ -244,11 +244,11 @@ export default function DashboardPage({ state, t, onNavigate }) {
               <div className="kpi-lux-icon" style={{ width: 34, height: 34 }}>
                 <Icon name="utensils" size={17} />
               </div>
-              <h2 className="panel-title">Restoran haqida</h2>
+              <h2 className="panel-title">{t('dashboard.aboutRestaurant')}</h2>
             </div>
           </div>
           <div className="panel-body">
-            <DonutChart segments={tableDonutSegments} totalLabel="Jami Stollar" />
+            <DonutChart segments={tableDonutSegments} totalLabel={t('dashboard.totalTables')} />
           </div>
         </div>
       </section>

@@ -49,7 +49,13 @@ export default function App() {
     if (typeof window === 'undefined') return false;
     return window.location.search.includes('mode=client') || window.location.hash === '#client';
   });
-  const [staffScreenMode, setStaffScreenMode] = useState(false);
+  const [staffScreenMode, setStaffScreenMode] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return window.location.search.includes('mode=staff') || window.location.hash === '#staff';
+  });
+  const isStandaloneStaffUrl =
+    typeof window !== 'undefined' &&
+    (window.location.search.includes('mode=staff') || window.location.hash === '#staff');
 
   const language = state.settings.language || 'uz';
   const t = useMemo(() => createTranslator(language), [language]);
@@ -265,7 +271,11 @@ export default function App() {
   // Reservation handlers
   const handleSaveReservation = (payload) => {
     const cust = state.customers.find((c) => c.id === payload.customerId);
-    const room = state.rooms.find((r) => r.id === payload.roomId);
+    const guestLabel = payload.guestName || cust?.fullName || 'Guest';
+    const room =
+      (state.hallTables || []).find((tb) => tb.id === payload.roomId) ||
+      state.rooms.find((r) => r.id === payload.roomId);
+    const roomLabel = room?.number || room?.name || 'Table';
     setState((prev) => {
       const isEdit = Boolean(payload.id);
       const reservations = isEdit
@@ -276,12 +286,12 @@ export default function App() {
         reservations,
         activities: logActivity(
           prev,
-          `${isEdit ? 'Updated' : 'Booked'} ${room?.name || 'salon'} for ${cust?.fullName || 'VIP'} on ${payload.date}.`,
+          `${isEdit ? 'Updated' : 'Booked'} ${roomLabel} for ${guestLabel} on ${payload.date}.`,
           'reservation'
         )
       };
     });
-    notify('success', t('nav.reservations'), `${room?.name} — ${cust?.fullName}`);
+    notify('success', t('nav.reservations'), `${roomLabel} — ${guestLabel}`);
   };
 
   const handleChangeReservationStatus = (resId, status) => {
@@ -792,6 +802,28 @@ export default function App() {
     notify('success', 'To‘lov qabul qilindi', `${req.tableNumber} hisobi yopildi.`);
   };
 
+  const handleUpdateTableStatus = (tableId, nextStatus) => {
+    const table = (state.hallTables || []).find((tb) => tb.id === tableId);
+    setState((prev) => ({
+      ...prev,
+      hallTables: (prev.hallTables || []).map((tb) =>
+        tb.id === tableId ? { ...tb, status: nextStatus } : tb
+      ),
+      activities: logActivity(prev, `${table?.number || 'Stol'} holati ${nextStatus} ga o'zgartirildi.`, 'room')
+    }));
+    notify('info', t('nav.hall'), `${table?.number} → ${nextStatus}`);
+  };
+
+  const handleMarkOrderReady = (orderId) => {
+    setState((prev) => ({
+      ...prev,
+      posOrders: (prev.posOrders || []).map((o) =>
+        o.id === orderId ? { ...o, progress: 100, status: 'Ready' } : o
+      )
+    }));
+    notify('success', 'Oshxona', 'Buyurtma tayyor deb belgilandi.');
+  };
+
   // Settings handlers
   const handleSaveSettings = (nextSettings) => {
     setState((prev) => ({
@@ -840,6 +872,44 @@ export default function App() {
     );
   }
 
+  if (staffScreenMode) {
+    return (
+      <>
+        <StaffPortalPage
+          state={state}
+          language={language}
+          onChangeLanguage={handleChangeLanguage}
+          t={t}
+          standalone={isStandaloneStaffUrl}
+          onExitStaffScreen={() => setStaffScreenMode(false)}
+          onCompleteBillByStaff={handleCompleteBillByStaff}
+          onSaveTable={handleSaveTable}
+          onDeleteTable={handleDeleteTable}
+          onAddDishToTable={handleAddDishToTable}
+          onUpdateDishQty={handleUpdateDishQty}
+          onCloseTableBill={handleCloseTableBill}
+          onSaveMenuItem={handleSaveMenuItem}
+          onDeleteMenuItem={handleDeleteMenuItem}
+          onToggleMenuAvailability={handleToggleMenuAvailability}
+          onPlaceMenuOrder={handlePlaceMenuOrder}
+          onSaveDraftOrder={handleSaveDraftOrder}
+          onSaveReservation={handleSaveReservation}
+          onDeleteReservation={handleDeleteReservation}
+          onChangeReservationStatus={handleChangeReservationStatus}
+          onSaveCustomer={handleSaveCustomer}
+          onDeleteCustomer={handleDeleteCustomer}
+          onAddVisit={handleAddVisit}
+          onSaveSettings={handleSaveSettings}
+          onResetDemoData={handleResetDemoData}
+        />
+        <ToastContainer
+          toasts={toasts}
+          onDismiss={(id) => setToasts((prev) => prev.filter((tItem) => tItem.id !== id))}
+        />
+      </>
+    );
+  }
+
   if (!session) {
     return (
       <>
@@ -853,6 +923,7 @@ export default function App() {
             onLoginSuccess={handleLoginSuccess}
             onSwitchToRegister={() => setAuthMode('register')}
             onOpenClientScreen={() => setClientScreenMode(true)}
+            onOpenStaffScreen={() => setStaffScreenMode(true)}
           />
         ) : (
           <RegisterPage
@@ -881,24 +952,6 @@ export default function App() {
     customers: state.customers.length,
     adminPanel: state.users.length
   };
-
-  if (staffScreenMode) {
-    return (
-      <>
-        <StaffPortalPage
-          state={state}
-          language={language}
-          onChangeLanguage={handleChangeLanguage}
-          onExitStaffScreen={() => setStaffScreenMode(false)}
-          onCompleteBillByStaff={handleCompleteBillByStaff}
-        />
-        <ToastContainer
-          toasts={toasts}
-          onDismiss={(id) => setToasts((prev) => prev.filter((tItem) => tItem.id !== id))}
-        />
-      </>
-    );
-  }
 
   return (
     <>

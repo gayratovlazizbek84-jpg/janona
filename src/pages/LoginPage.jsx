@@ -11,7 +11,8 @@ export default function LoginPage({
   t,
   onLoginSuccess,
   onSwitchToRegister,
-  onOpenClientScreen
+  onOpenClientScreen,
+  onOpenStaffScreen
 }) {
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
@@ -203,15 +204,24 @@ export default function LoginPage({
             </button>
           </div>
 
-          <div style={{ marginTop: 14, textAlign: 'center' }}>
+          <div style={{ marginTop: 14, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
             <button
               type="button"
               className="btn btn-secondary"
-              style={{ width: '100%', borderColor: 'var(--border-gold)' }}
+              style={{ borderColor: 'var(--border-gold)' }}
               onClick={onOpenClientScreen}
             >
               <Icon name="utensils" size={16} />
               <span>{t('nav.clientScreen')}</span>
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              style={{ borderColor: 'var(--border-gold)' }}
+              onClick={onOpenStaffScreen}
+            >
+              <Icon name="customers" size={16} />
+              <span>Ishchilar sayti</span>
             </button>
           </div>
         </div>

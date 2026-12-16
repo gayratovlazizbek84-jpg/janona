@@ -35,11 +35,29 @@ export default function ReservationsPage({
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [errors, setErrors] = useState({});
 
-  const defaultRoomId = state.rooms.find((r) => r.status !== 'Maintenance')?.id || state.rooms[0]?.id || '';
+  const locationOptions = useMemo(() => {
+    const hallOpts = (state.hallTables || []).map((tb) => ({
+      id: tb.id,
+      label: `${tb.number} (${tb.zone} · Max ${tb.capacity})`,
+      capacity: tb.capacity,
+      status: tb.status
+    }));
+    const roomOpts = (state.rooms || []).map((rm) => ({
+      id: rm.id,
+      label: `${rm.name} (${rm.roomNumber} · Max ${rm.capacity})`,
+      capacity: rm.capacity,
+      status: rm.status
+    }));
+    return [...hallOpts, ...roomOpts];
+  }, [state.hallTables, state.rooms]);
+
+  const defaultLocationId = locationOptions[0]?.id || '';
 
   const [form, setForm] = useState({
-    customerId: state.customers[0]?.id || '',
-    roomId: defaultRoomId,
+    customerId: '',
+    guestName: '',
+    guestPhone: '',
+    roomId: defaultLocationId,
     date: getTodayISO(),
     startTime: '19:00',
     endTime: '22:00',
@@ -54,8 +72,10 @@ export default function ReservationsPage({
   const openCreateModal = (roomIdOverride = null) => {
     setEditingRes(null);
     setForm({
-      customerId: state.customers[0]?.id || '',
-      roomId: roomIdOverride || defaultRoomId,
+      customerId: '',
+      guestName: '',
+      guestPhone: '',
+      roomId: roomIdOverride || defaultLocationId,
       date: getTodayISO(),
       startTime: '19:00',
       endTime: '22:00',
@@ -76,9 +96,12 @@ export default function ReservationsPage({
   }, [openNewTrigger, preselectRoomId]);
 
   const openEditModal = (res) => {
+    const linkedCust = state.customers.find((c) => c.id === res.customerId);
     setEditingRes(res);
     setForm({
-      customerId: res.customerId,
+      customerId: res.customerId || '',
+      guestName: res.guestName || linkedCust?.fullName || '',
+      guestPhone: res.guestPhone || linkedCust?.phone || '',
       roomId: res.roomId,
       date: res.date,
       startTime: res.startTime,
@@ -92,19 +115,17 @@ export default function ReservationsPage({
     setModalOpen(true);
   };
 
-  const toggleService = (srvId) => {
-    setForm((prev) => {
-      const exists = prev.serviceIds.includes(srvId);
-      return {
-        ...prev,
-        serviceIds: exists
-          ? prev.serviceIds.filter((id) => id !== srvId)
-          : [...prev.serviceIds, srvId]
-      };
-    });
+  const handleSavedCustomerSelect = (custId) => {
+    const found = state.customers.find((c) => c.id === custId);
+    setForm((prev) => ({
+      ...prev,
+      customerId: custId,
+      guestName: found ? found.fullName : prev.guestName,
+      guestPhone: found ? found.phone : prev.guestPhone
+    }));
   };
 
-  const selectedRoom = state.rooms.find((r) => r.id === form.roomId);
+  const selectedLocation = locationOptions.find((l) => l.id === form.roomId);
 
   const estimatedTotal = useMemo(() => {
     return computeReservationTotal(form, state.rooms, state.services);
@@ -112,25 +133,24 @@ export default function ReservationsPage({
 
   const validate = () => {
     const next = {};
-    if (!form.customerId) next.customerId = 'Please select a VIP customer.';
-    if (!form.roomId) next.roomId = 'Please select a private room.';
-    if (!form.date) next.date = 'Reservation date is required.';
-    if (!form.startTime) next.startTime = 'Start time is required.';
-    if (!form.endTime) next.endTime = 'End time is required.';
+    if (!form.guestName.trim()) next.guestName = t('common.required');
+    if (!form.guestPhone.trim() || form.guestPhone.replace(/\D/g, '').length < 7) {
+      next.guestPhone = t('common.required');
+    }
+    if (!form.roomId) next.roomId = t('common.required');
+    if (!form.date) next.date = t('common.required');
+    if (!form.startTime) next.startTime = t('common.required');
+    if (!form.endTime) next.endTime = t('common.required');
 
     if (form.startTime && form.endTime && timeToMinutes(form.endTime) <= timeToMinutes(form.startTime)) {
-      next.endTime = 'End time must be later than start time.';
+      next.endTime = 'End time > Start time';
     }
 
     const guests = Number(form.guestCount);
     if (!guests || guests < 1) {
-      next.guestCount = 'Guest count must be at least 1.';
-    } else if (selectedRoom && guests > selectedRoom.capacity) {
-      next.guestCount = `${selectedRoom.name} accommodates up to ${selectedRoom.capacity} guests.`;
-    }
-
-    if (selectedRoom && selectedRoom.status === 'Maintenance' && form.status !== 'Cancelled') {
-      next.roomId = `${selectedRoom.name} is currently under maintenance.`;
+      next.guestCount = 'Min 1';
+    } else if (selectedLocation && guests > selectedLocation.capacity) {
+      next.guestCount = `Max ${selectedLocation.capacity}`;
     }
 
     if (form.roomId && form.date && form.startTime && form.endTime && form.status !== 'Cancelled') {
@@ -144,9 +164,8 @@ export default function ReservationsPage({
       });
       if (conflict) {
         const conflictCustomer = state.customers.find((c) => c.id === conflict.customerId);
-        next.overlap = `Time conflict: ${selectedRoom?.name || 'This room'} is already booked on ${formatDisplayDate(
-          conflict.date
-        )} from ${conflict.startTime} to ${conflict.endTime} (${conflictCustomer?.fullName || 'VIP Guest'}).`;
+        const conflictName = conflict.guestName || conflictCustomer?.fullName || 'Guest';
+        next.overlap = `${selectedLocation?.label || ''} (${formatDisplayDate(conflict.date)} ${conflict.startTime}-${conflict.endTime} · ${conflictName})`;
       }
     }
 
@@ -160,6 +179,8 @@ export default function ReservationsPage({
     onSaveReservation({
       id: editingRes?.id || null,
       ...form,
+      guestName: form.guestName.trim(),
+      guestPhone: form.guestPhone.trim(),
       guestCount: Number(form.guestCount)
     });
     setModalOpen(false);
@@ -170,17 +191,20 @@ export default function ReservationsPage({
     return [...state.reservations]
       .filter((res) => {
         const cust = state.customers.find((c) => c.id === res.customerId);
-        const room = state.rooms.find((r) => r.id === res.roomId);
+        const loc = locationOptions.find((l) => l.id === res.roomId);
+        const displayName = res.guestName || cust?.fullName || '';
+        const displayPhone = res.guestPhone || cust?.phone || '';
         const matchesStatus = statusFilter === 'ALL' || res.status === statusFilter;
         const matchesQuery =
           !q ||
-          (cust?.fullName || '').toLowerCase().includes(q) ||
-          (room?.name || '').toLowerCase().includes(q) ||
+          displayName.toLowerCase().includes(q) ||
+          displayPhone.toLowerCase().includes(q) ||
+          (loc?.label || '').toLowerCase().includes(q) ||
           (res.specialRequests || '').toLowerCase().includes(q);
         return matchesStatus && matchesQuery;
       })
       .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.startTime.localeCompare(b.startTime)));
-  }, [state.reservations, state.customers, state.rooms, search, statusFilter]);
+  }, [state.reservations, state.customers, locationOptions, search, statusFilter]);
 
   return (
     <div className="page-stack">
@@ -244,7 +268,6 @@ export default function ReservationsPage({
                     <th>{t('reservations.room')}</th>
                     <th>{t('reservations.dateTime')}</th>
                     <th>{t('common.guests')}</th>
-                    <th>{t('reservations.servicesCol')}</th>
                     <th>{t('reservations.totalBill')}</th>
                     <th>{t('common.status')}</th>
                     <th style={{ textAlign: 'right' }}>{t('common.actions')}</th>
@@ -253,37 +276,25 @@ export default function ReservationsPage({
                 <tbody>
                   {filteredReservations.map((res) => {
                     const cust = state.customers.find((c) => c.id === res.customerId);
-                    const room = state.rooms.find((r) => r.id === res.roomId);
+                    const loc = locationOptions.find((l) => l.id === res.roomId);
+                    const guestDisplayName = res.guestName || cust?.fullName || 'Guest';
+                    const guestDisplayPhone = res.guestPhone || cust?.phone || '—';
                     const total = computeReservationTotal(res, state.rooms, state.services);
-                    const assignedNames = (res.serviceIds || [])
-                      .map((id) => state.services.find((s) => s.id === id)?.name)
-                      .filter(Boolean);
 
                     return (
                       <tr key={res.id}>
                         <td>
-                          <div className="table-primary-text">{cust?.fullName || 'VIP Guest'}</div>
-                          <div className="table-sub-text">{cust?.membershipLevel || 'VIP'}</div>
+                          <div className="table-primary-text">{guestDisplayName}</div>
+                          <div className="table-sub-text tabular-nums">{guestDisplayPhone}</div>
                         </td>
                         <td>
-                          <div className="table-primary-text">{room?.name || '—'}</div>
-                          <div className="table-sub-text tabular-nums">{room?.roomNumber}</div>
+                          <div className="table-primary-text">{loc?.label || '—'}</div>
                         </td>
                         <td className="tabular-nums">
                           <div>{formatDisplayDate(res.date)}</div>
                           <div className="table-sub-text">{res.startTime} – {res.endTime}</div>
                         </td>
                         <td className="tabular-nums">{res.guestCount}</td>
-                        <td>
-                          {assignedNames.length === 0 ? (
-                            <span className="table-sub-text">{t('reservations.roomOnly')}</span>
-                          ) : (
-                            <span className="table-sub-text">
-                              {assignedNames.slice(0, 2).join(', ')}
-                              {assignedNames.length > 2 ? ` +${assignedNames.length - 2}` : ''}
-                            </span>
-                          )}
-                        </td>
                         <td className="tabular-nums" style={{ fontWeight: 600, color: 'var(--gold-primary)' }}>
                           {formatMoney(total, currency)}
                         </td>
@@ -304,8 +315,7 @@ export default function ReservationsPage({
                             <button
                               type="button"
                               className="btn-icon"
-                              title="Edit Reservation"
-                              aria-label="Edit Reservation"
+                              title={t('common.edit')}
                               onClick={() => openEditModal(res)}
                             >
                               <Icon name="edit" size={15} />
@@ -322,8 +332,7 @@ export default function ReservationsPage({
                             <button
                               type="button"
                               className="btn-icon danger"
-                              title="Delete Reservation"
-                              aria-label="Delete Reservation"
+                              title={t('common.delete')}
                               onClick={() => setDeleteTarget(res)}
                             >
                               <Icon name="trash" size={15} />
@@ -344,22 +353,22 @@ export default function ReservationsPage({
       <Modal
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
-        title={editingRes ? 'Edit Reservation' : 'Create Private Reservation'}
+        title={editingRes ? t('reservations.modalEditTitle') : t('reservations.modalCreateTitle')}
         size="wide"
         footer={
           <div style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
             <div className="tabular-nums" style={{ fontSize: '0.9rem' }}>
-              Estimated Total:{' '}
+              {t('reservations.estimatedTotal')}:{' '}
               <strong style={{ color: 'var(--gold-primary)' }}>
                 {formatMoney(estimatedTotal, currency)}
               </strong>
             </div>
             <div style={{ display: 'flex', gap: 10 }}>
               <button type="button" className="btn btn-secondary" onClick={() => setModalOpen(false)}>
-                Cancel
+                {t('common.cancel')}
               </button>
               <button type="submit" form="reservation-form" className="btn btn-primary">
-                {editingRes ? 'Update Reservation' : 'Confirm Reservation'}
+                {editingRes ? t('reservations.updateBtn') : t('reservations.confirmBtn')}
               </button>
             </div>
           </div>
@@ -375,41 +384,65 @@ export default function ReservationsPage({
 
           <div className="form-grid-2">
             <div className="form-field">
-              <label className="form-label">VIP Customer <span className="form-required">*</span></label>
+              <label className="form-label">{t('reservations.selectSavedClient')}</label>
               <select
-                className={`form-control ${errors.customerId ? 'has-error' : ''}`}
+                className="form-control"
                 value={form.customerId}
-                onChange={(e) => setForm({ ...form, customerId: e.target.value })}
+                onChange={(e) => handleSavedCustomerSelect(e.target.value)}
               >
+                <option value="">{t('reservations.manualClientOption')}</option>
                 {state.customers.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.fullName} ({c.membershipLevel} · {c.membershipId})
+                    {c.fullName} ({c.phone})
                   </option>
                 ))}
               </select>
-              {errors.customerId && <span className="form-error">{errors.customerId}</span>}
             </div>
 
             <div className="form-field">
-              <label className="form-label">Private Room <span className="form-required">*</span></label>
+              <label className="form-label">{t('reservations.room')} <span className="form-required">*</span></label>
               <select
                 className={`form-control ${errors.roomId ? 'has-error' : ''}`}
                 value={form.roomId}
                 onChange={(e) => setForm({ ...form, roomId: e.target.value })}
               >
-                {state.rooms.map((rm) => (
-                  <option key={rm.id} value={rm.id}>
-                    {rm.name} ({rm.roomNumber} · Max {rm.capacity} · {formatMoney(rm.price, currency, true)})
-                  </option>
+                {locationOptions.map((loc) => (
+                  <option key={loc.id} value={loc.id}>{loc.label}</option>
                 ))}
               </select>
               {errors.roomId && <span className="form-error">{errors.roomId}</span>}
             </div>
           </div>
 
+          <div className="form-grid-2">
+            <div className="form-field">
+              <label className="form-label">{t('reservations.guestNameLabel')} <span className="form-required">*</span></label>
+              <input
+                type="text"
+                className={`form-control ${errors.guestName ? 'has-error' : ''}`}
+                placeholder={t('reservations.guestNamePh')}
+                value={form.guestName}
+                onChange={(e) => setForm({ ...form, guestName: e.target.value })}
+              />
+              {errors.guestName && <span className="form-error">{errors.guestName}</span>}
+            </div>
+
+            <div className="form-field">
+              <label className="form-label">{t('reservations.guestPhoneLabel')} <span className="form-required">*</span></label>
+              <input
+                type="tel"
+                className={`form-control ${errors.guestPhone ? 'has-error' : ''}`}
+                placeholder={t('reservations.guestPhonePh')}
+                value={form.guestPhone}
+                onChange={(e) => setForm({ ...form, guestPhone: e.target.value })}
+              />
+              {errors.guestPhone && <span className="form-error">{errors.guestPhone}</span>}
+            </div>
+          </div>
+
           <div className="form-grid-3">
             <div className="form-field">
-              <label className="form-label">Date <span className="form-required">*</span></label>
+              <label className="form-label">{t('reservations.dateLabel')} <span className="form-required">*</span></label>
               <input
                 type="date"
                 className={`form-control ${errors.date ? 'has-error' : ''}`}
@@ -420,7 +453,7 @@ export default function ReservationsPage({
             </div>
 
             <div className="form-field">
-              <label className="form-label">Start Time <span className="form-required">*</span></label>
+              <label className="form-label">{t('reservations.startTimeLabel')} <span className="form-required">*</span></label>
               <input
                 type="time"
                 className={`form-control ${errors.startTime ? 'has-error' : ''}`}
@@ -431,7 +464,7 @@ export default function ReservationsPage({
             </div>
 
             <div className="form-field">
-              <label className="form-label">End Time <span className="form-required">*</span></label>
+              <label className="form-label">{t('reservations.endTimeLabel')} <span className="form-required">*</span></label>
               <input
                 type="time"
                 className={`form-control ${errors.endTime ? 'has-error' : ''}`}
@@ -445,13 +478,13 @@ export default function ReservationsPage({
           <div className="form-grid-2">
             <div className="form-field">
               <label className="form-label">
-                <span>Guest Count <span className="form-required">*</span></span>
-                {selectedRoom && <span className="table-sub-text">Max {selectedRoom.capacity}</span>}
+                <span>{t('reservations.guestCountLabel')} <span className="form-required">*</span></span>
+                {selectedLocation && <span className="table-sub-text">Max {selectedLocation.capacity}</span>}
               </label>
               <input
                 type="number"
                 min="1"
-                max={selectedRoom?.capacity || 50}
+                max={selectedLocation?.capacity || 50}
                 className={`form-control ${errors.guestCount ? 'has-error' : ''}`}
                 value={form.guestCount}
                 onChange={(e) => setForm({ ...form, guestCount: e.target.value })}
@@ -460,7 +493,7 @@ export default function ReservationsPage({
             </div>
 
             <div className="form-field">
-              <label className="form-label">Status</label>
+              <label className="form-label">{t('reservations.statusLabel')}</label>
               <select
                 className="form-control"
                 value={form.status}
@@ -474,39 +507,12 @@ export default function ReservationsPage({
           </div>
 
           <div className="form-field">
-            <label className="form-label">Exclusive VIP Services (Optional)</label>
-            <div className="service-checklist">
-              {state.services.map((srv) => {
-                const selected = form.serviceIds.includes(srv.id);
-                return (
-                  <label
-                    key={srv.id}
-                    className={`service-check-item ${selected ? 'selected' : ''}`}
-                  >
-                    <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <input
-                        type="checkbox"
-                        checked={selected}
-                        onChange={() => toggleService(srv.id)}
-                      />
-                      <span>{srv.name}</span>
-                    </span>
-                    <span className="tabular-nums" style={{ color: 'var(--gold-primary)', fontWeight: 600 }}>
-                      {formatMoney(srv.price, currency, true)}
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="form-field">
-            <label className="form-label">Special Requests & Dietary Notes</label>
+            <label className="form-label">{t('reservations.requestsLabel')}</label>
             <textarea
               className="form-control"
               value={form.specialRequests}
               onChange={(e) => setForm({ ...form, specialRequests: e.target.value })}
-              placeholder="Floral arrangements, vintage wine decanting, dietary allergies..."
+              placeholder={t('reservations.requestsPh')}
             />
           </div>
         </form>
@@ -514,8 +520,8 @@ export default function ReservationsPage({
 
       <ConfirmDialog
         isOpen={Boolean(deleteTarget)}
-        title="Delete Reservation"
-        message="Are you sure you want to permanently remove this reservation record?"
+        title={t('common.confirmDelete')}
+        message={t('common.confirmDelete')}
         onCancel={() => setDeleteTarget(null)}
         onConfirm={() => {
           onDeleteReservation(deleteTarget.id);

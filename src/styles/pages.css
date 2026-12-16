@@ -1398,6 +1398,9 @@
 .order-summary-panel {
   position: sticky;
   top: calc(var(--topbar-height) + 18px);
+  max-height: calc(100vh - var(--topbar-height) - 34px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background-color: var(--bg-card);
   border: 1px solid var(--border-gold);
   border-radius: var(--radius-xl);
@@ -1412,8 +1415,6 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  max-height: 280px;
-  overflow-y: auto;
 }
 
 .order-item-row {

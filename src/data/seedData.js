@@ -543,6 +543,13 @@ export function createSeedData() {
     billRequests: [
       { id: 'bill-1', tableId: 'tbl-1', tableNumber: 'Table #1', guestName: 'Alisher Usmanov', amount: 3320000, status: 'PendingAdmin', createdAt: '12:05' }
     ],
+    employees: [
+      { id: 'emp-1', fullName: 'Javohir Alimov', position: 'Bosh Oshpaz (Head Chef)', salary: 12000000, phone: '+998 90 441 12 01', shift: '10:00 – 22:00', hiredDate: '2025-03-01', status: 'Active' },
+      { id: 'emp-2', fullName: 'Dilshod Rahimov', position: 'Kattta Ofitsiant', salary: 5200000, phone: '+998 93 512 44 09', shift: '14:00 – 00:00', hiredDate: '2025-05-12', status: 'Active' },
+      { id: 'emp-3', fullName: 'Malika Karimova', position: 'Zal Menejeri', salary: 7800000, phone: '+998 99 701 88 33', shift: '09:00 – 21:00', hiredDate: '2025-04-20', status: 'Active' },
+      { id: 'emp-4', fullName: 'Sardorbek Rustamov', position: 'Barmen (Sommelier)', salary: 6400000, phone: '+998 91 334 55 77', shift: '15:00 – 01:00', hiredDate: '2025-07-08', status: 'Active' },
+      { id: 'emp-5', fullName: 'Aziza Sobirova', position: 'Kassir', salary: 4800000, phone: '+998 94 218 09 45', shift: '10:00 – 22:00', hiredDate: '2026-01-15', status: 'Active' }
+    ],
     menuItems: [
       { id: 'menu-1', name: 'Black Truffle Burrata', category: 'Starters', price: 240000, prepTime: 12, available: true, isChefSpecial: true, imageUrl: '/images/menu/burrata.jpg', description: 'Creamy Pugliese burrata with shaved Perigord truffle and aged balsamic.' },
       { id: 'menu-2', name: 'Caspian Beluga Tartare', category: 'Starters', price: 480000, prepTime: 15, available: true, isChefSpecial: true, imageUrl: '/images/menu/tartare.jpg', description: 'Hand-cut yellowfin tuna with Caspian caviar and warm brioche.' },
