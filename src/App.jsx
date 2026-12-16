@@ -45,7 +45,7 @@ export default function App() {
   const [toasts, setToasts] = useState([]);
   const [preselectRoomId, setPreselectRoomId] = useState(null);
   const [openNewReservationTrigger, setOpenNewReservationTrigger] = useState(false);
-  const [clientScreenMode] = useState(() => {
+  const [clientScreenMode, setClientScreenMode] = useState(() => {
     if (typeof window === 'undefined') return false;
     return window.location.search.includes('mode=client') || window.location.hash === '#client';
   });
@@ -852,6 +852,7 @@ export default function App() {
             t={t}
             onLoginSuccess={handleLoginSuccess}
             onSwitchToRegister={() => setAuthMode('register')}
+            onOpenClientScreen={() => setClientScreenMode(true)}
           />
         ) : (
           <RegisterPage

@@ -10,7 +10,8 @@ export default function LoginPage({
   onChangeLanguage,
   t,
   onLoginSuccess,
-  onSwitchToRegister
+  onSwitchToRegister,
+  onOpenClientScreen
 }) {
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
@@ -199,6 +200,18 @@ export default function LoginPage({
             {t('auth.noAccount')}
             <button type="button" className="auth-switch-btn" onClick={onSwitchToRegister}>
               {t('auth.createAccount')}
+            </button>
+          </div>
+
+          <div style={{ marginTop: 14, textAlign: 'center' }}>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              style={{ width: '100%', borderColor: 'var(--border-gold)' }}
+              onClick={onOpenClientScreen}
+            >
+              <Icon name="utensils" size={16} />
+              <span>{t('nav.clientScreen')}</span>
             </button>
           </div>
         </div>
