@@ -78,3 +78,27 @@ export function computeReservationTotal(reservation, rooms, services) {
 export function generateId(prefix) {
   return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
 }
+
+const WEEKDAYS = {
+  uz: ['Yak', 'Dush', 'Sesh', 'Chor', 'Pay', 'Jum', 'Shan'],
+  ru: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'],
+  en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+};
+
+const MONTHS = {
+  uz: ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'Iyn', 'Iyl', 'Avg', 'Sen', 'Okt', 'Noy', 'Dek'],
+  ru: ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'],
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+};
+
+export function formatWeekdayShort(dateObj, lang = 'uz') {
+  const list = WEEKDAYS[lang] || WEEKDAYS.uz;
+  return list[dateObj.getDay()];
+}
+
+export function formatTodayPill(lang = 'uz') {
+  const now = new Date();
+  const w = formatWeekdayShort(now, lang);
+  const m = (MONTHS[lang] || MONTHS.uz)[now.getMonth()];
+  return `${w}, ${now.getDate()}-${m}, ${now.getFullYear()}`;
+}

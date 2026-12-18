@@ -53,9 +53,13 @@ export default function App() {
     if (typeof window === 'undefined') return false;
     return window.location.search.includes('mode=staff') || window.location.hash === '#staff';
   });
-  const isStandaloneStaffUrl =
-    typeof window !== 'undefined' &&
-    (window.location.search.includes('mode=staff') || window.location.hash === '#staff');
+  const isAdminSession =
+    Boolean(session) &&
+    (session.role === 'Super Admin' ||
+      session.role === 'General Director' ||
+      session.email === 'admin@janonaclub.uz' ||
+      session.email === 'admin@aureliaclub.uz');
+  const isStaffLocked = staffScreenMode || (Boolean(session) && !isAdminSession);
 
   const language = state.settings.language || 'uz';
   const t = useMemo(() => createTranslator(language), [language]);
@@ -824,6 +828,36 @@ export default function App() {
     notify('success', 'Oshxona', 'Buyurtma tayyor deb belgilandi.');
   };
 
+  const handleSaveEmployee = (payload) => {
+    setState((prev) => {
+      const list = prev.employees || [];
+      const isEdit = Boolean(payload.id);
+      const employees = isEdit
+        ? list.map((emp) => (emp.id === payload.id ? { ...emp, ...payload } : emp))
+        : [{ ...payload, id: generateId('emp') }, ...list];
+      return {
+        ...prev,
+        employees,
+        activities: logActivity(
+          prev,
+          `${isEdit ? 'Updated' : 'Added'} employee ${payload.fullName} (${payload.position}) — ${formatMoney(payload.salary, prev.settings.currency)}.`,
+          'admin'
+        )
+      };
+    });
+    notify('success', 'Xodim saqlandi', `${payload.fullName} (${payload.position})`);
+  };
+
+  const handleDeleteEmployee = (empId) => {
+    const target = (state.employees || []).find((e) => e.id === empId);
+    setState((prev) => ({
+      ...prev,
+      employees: (prev.employees || []).filter((e) => e.id !== empId),
+      activities: logActivity(prev, `Removed employee ${target?.fullName || empId}.`, 'admin')
+    }));
+    notify('success', t('common.delete'), target?.fullName || '');
+  };
+
   // Settings handlers
   const handleSaveSettings = (nextSettings) => {
     setState((prev) => ({
@@ -872,7 +906,7 @@ export default function App() {
     );
   }
 
-  if (staffScreenMode) {
+  if (isStaffLocked) {
     return (
       <>
         <StaffPortalPage
@@ -880,8 +914,7 @@ export default function App() {
           language={language}
           onChangeLanguage={handleChangeLanguage}
           t={t}
-          standalone={isStandaloneStaffUrl}
-          onExitStaffScreen={() => setStaffScreenMode(false)}
+          standalone={true}
           onCompleteBillByStaff={handleCompleteBillByStaff}
           onSaveTable={handleSaveTable}
           onDeleteTable={handleDeleteTable}
@@ -922,8 +955,18 @@ export default function App() {
             t={t}
             onLoginSuccess={handleLoginSuccess}
             onSwitchToRegister={() => setAuthMode('register')}
-            onOpenClientScreen={() => setClientScreenMode(true)}
-            onOpenStaffScreen={() => setStaffScreenMode(true)}
+            onOpenClientScreen={() => {
+              if (typeof window !== 'undefined') {
+                window.history.replaceState(null, '', '?mode=client');
+              }
+              setClientScreenMode(true);
+            }}
+            onOpenStaffScreen={() => {
+              if (typeof window !== 'undefined') {
+                window.history.replaceState(null, '', '?mode=staff');
+              }
+              setStaffScreenMode(true);
+            }}
           />
         ) : (
           <RegisterPage
@@ -1060,7 +1103,7 @@ export default function App() {
           />
         )}
         {activePage === 'reports' && <ReportsPage state={state} t={t} />}
-        {activePage === 'adminPanel' && (
+        {activePage === 'adminPanel' && isAdminSession && (
           <AdminPanelPage
             state={state}
             currentUser={session}
@@ -1068,6 +1111,8 @@ export default function App() {
             onSaveAdminUser={handleSaveAdminUser}
             onDeleteAdminUser={handleDeleteAdminUser}
             onToggleAdminStatus={handleToggleAdminStatus}
+            onSaveEmployee={handleSaveEmployee}
+            onDeleteEmployee={handleDeleteEmployee}
             onClearActivities={handleClearActivities}
             onExportBackup={handleExportBackup}
             onImportBackup={handleImportBackup}

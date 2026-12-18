@@ -86,7 +86,7 @@ export function loadAppState() {
       : fallback.hallTables;
 
     const mergedUsers = Array.isArray(parsed.users)
-      ? parsed.users.map((u) => (u.id === 'usr-admin-1' ? { ...u, password: 'admin123' } : u))
+      ? parsed.users.map((u) => (u.id === 'usr-admin-1' ? { ...u, password: '123456' } : u))
       : fallback.users;
 
     return {

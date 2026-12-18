@@ -8,7 +8,7 @@ import ReservationsPage from './ReservationsPage';
 import CustomersPage from './CustomersPage';
 import SettingsPage from './SettingsPage';
 import { DonutChart } from '../components/Charts';
-import { formatMoney } from '../data/formatters';
+import { formatMoney, formatTodayPill } from '../data/formatters';
 import { getTodayISO } from '../data/seedData';
 
 export default function StaffPortalPage({
@@ -48,12 +48,7 @@ export default function StaffPortalPage({
   const completedBills = (state.billRequests || []).filter((b) => b.status === 'Completed');
   const today = getTodayISO();
 
-  const todayFormatted = new Date().toLocaleDateString('uz-UZ', {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric'
-  });
+  const todayFormatted = formatTodayPill(language);
 
   const navGroups = [
     {
@@ -105,7 +100,7 @@ export default function StaffPortalPage({
             </div>
             <div className="brand-text">
               <div className="brand-title">{state.settings.restaurantName}</div>
-              <div className="brand-caption">Ishchilar Portali</div>
+              <div className="brand-caption">{t('staffPortal.caption')}</div>
             </div>
           </div>
           <button
@@ -160,8 +155,8 @@ export default function StaffPortalPage({
           <div className="sidebar-user-card">
             <div className="avatar-circle">XJ</div>
             <div className="sidebar-user-meta">
-              <div className="sidebar-user-name">Zal va Oshxona Jamoasi</div>
-              <div className="sidebar-user-role">Xodimlar rejimi</div>
+              <div className="sidebar-user-name">{t('staffPortal.teamName')}</div>
+              <div className="sidebar-user-role">{t('staffPortal.roleMode')}</div>
             </div>
           </div>
         </div>
@@ -381,13 +376,13 @@ export default function StaffPortalPage({
               <section className="panel" style={{ borderColor: 'var(--border-gold)' }}>
                 <div className="panel-header">
                   <div>
-                    <h2 className="panel-title">Admindan Kelgan Hisob Topshiriqlari ({staffBills.length})</h2>
-                    <p className="panel-subtitle">Mijozga hisobni olib boring va to‘lovni tasdiqlang</p>
+                    <h2 className="panel-title">{t('staffPortal.incomingBillsTitle')} ({staffBills.length})</h2>
+                    <p className="panel-subtitle">{t('staffPortal.incomingBillsSub')}</p>
                   </div>
                 </div>
                 <div className="panel-body">
                   {staffBills.length === 0 ? (
-                    <p className="table-sub-text">Hozircha admindan kelgan faol hisob topshiriqlari yo‘q.</p>
+                    <p className="table-sub-text">{t('staffPortal.noBills')}</p>
                   ) : (
                     <div className="hall-grid">
                       {staffBills.map((req) => (
@@ -396,9 +391,9 @@ export default function StaffPortalPage({
                             <strong className="room-title" style={{ fontSize: '1.28rem' }}>{req.tableNumber}</strong>
                             <span className="badge badge-info">{req.createdAt}</span>
                           </div>
-                          <div>Mijoz: <strong>{req.guestName}</strong></div>
+                          <div>{t('staffPortal.clientCol')}: <strong>{req.guestName}</strong></div>
                           <div className="pos-amount-banner tabular-nums">
-                            <span>Summa:</span>
+                            <span>{t('common.amount')}:</span>
                             <span style={{ color: 'var(--gold-light)' }}>{formatMoney(req.amount, currency)}</span>
                           </div>
                           <button
@@ -407,7 +402,7 @@ export default function StaffPortalPage({
                             onClick={() => onCompleteBillByStaff(req.id)}
                           >
                             <Icon name="check" size={16} />
-                            <span>To‘lov qabul qilindi</span>
+                            <span>{t('staffPortal.acceptPayBtn')}</span>
                           </button>
                         </article>
                       ))}
@@ -418,17 +413,17 @@ export default function StaffPortalPage({
 
               <section className="panel">
                 <div className="panel-header">
-                  <h2 className="panel-title">Yopilgan Hisoblar Tarixi ({completedBills.length})</h2>
+                  <h2 className="panel-title">{t('staffPortal.completedTitle')} ({completedBills.length})</h2>
                 </div>
                 <div className="panel-body">
                   <div className="table-wrap">
                     <table className="data-table">
                       <thead>
                         <tr>
-                          <th>Stol</th>
-                          <th>Mijoz</th>
-                          <th>Summa</th>
-                          <th>Holati</th>
+                          <th>{t('staffPortal.tableCol')}</th>
+                          <th>{t('staffPortal.clientCol')}</th>
+                          <th>{t('common.amount')}</th>
+                          <th>{t('common.status')}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -437,7 +432,7 @@ export default function StaffPortalPage({
                             <td className="table-primary-text">{b.tableNumber}</td>
                             <td>{b.guestName}</td>
                             <td className="tabular-nums">{formatMoney(b.amount, currency)}</td>
-                            <td><span className="badge badge-success">To‘langan</span></td>
+                            <td><span className="badge badge-success">{t('staffPortal.paidBadge')}</span></td>
                           </tr>
                         ))}
                       </tbody>
@@ -507,6 +502,7 @@ export default function StaffPortalPage({
               t={t}
               onSaveSettings={onSaveSettings}
               onResetDemoData={onResetDemoData}
+              staffMode={true}
             />
           )}
         </main>

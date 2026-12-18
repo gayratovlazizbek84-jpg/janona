@@ -52,6 +52,8 @@ export default function HallPage({
   const currency = state.settings.currency;
   const tables = state.hallTables || [];
   const menuItems = state.menuItems || [];
+  const zoneLabels = t('hall.zones') || {};
+  const statusLabels = t('hall.statuses') || {};
 
   const filteredTables = useMemo(() => {
     return tables.filter((tb) => zoneFilter === 'ALL' || tb.zone === zoneFilter);
@@ -171,7 +173,7 @@ export default function HallPage({
               onClick={() => setZoneFilter(z)}
             >
               <Icon name={z === 'ALL' ? 'star' : 'hall'} size={14} />
-              <span>{z === 'ALL' ? t('hall.allZones') : z} ({count})</span>
+              <span>{z === 'ALL' ? t('hall.allZones') : zoneLabels[z] || z} ({count})</span>
             </button>
           );
         })}
@@ -193,10 +195,10 @@ export default function HallPage({
                   alt={`${table.number} — ${table.zone}`}
                   className={tablePhoto === '/images/janona-interior.jpg' ? 'hall-crop-interior' : ''}
                 />
-                <span className="room-number-tag">{table.zone}</span>
+                <span className="room-number-tag">{zoneLabels[table.zone] || table.zone}</span>
                 <span className={`badge room-status-float ${TABLE_STATUS_BADGE[table.status] || 'badge-neutral'}`}>
                   <span className="badge-dot" />
-                  {table.status}
+                  {statusLabels[table.status] || table.status}
                 </span>
               </div>
 
@@ -209,8 +211,8 @@ export default function HallPage({
                     <h3 className="room-title">{table.number}</h3>
                     <p className="room-desc" style={{ marginTop: 4 }}>
                       {guest
-                        ? `VIP: ${guest.fullName} (${guest.membershipLevel})`
-                        : `${table.zone} · ${t('hall.seatGuest')}: —`}
+                        ? `${guest.fullName} (${guest.membershipLevel})`
+                        : `${zoneLabels[table.zone] || table.zone} · ${t('hall.walkIn')}`}
                     </p>
                   </div>
                 </div>
@@ -254,7 +256,7 @@ export default function HallPage({
                     onChange={(e) => handleQuickStatus(table, e.target.value)}
                   >
                     {TABLE_STATUSES.map((st) => (
-                      <option key={st} value={st}>{st}</option>
+                      <option key={st} value={st}>{statusLabels[st] || st}</option>
                     ))}
                   </select>
                 </div>
@@ -486,10 +488,10 @@ export default function HallPage({
                 <table className="data-table">
                   <thead>
                     <tr>
-                      <th>Dish / Item</th>
-                      <th>Price</th>
-                      <th>Qty</th>
-                      <th style={{ textAlign: 'right' }}>Subtotal</th>
+                      <th>{t('hall.dishCol')}</th>
+                      <th>{t('hall.priceCol')}</th>
+                      <th>{t('hall.qtyCol')}</th>
+                      <th style={{ textAlign: 'right' }}>{t('hall.subtotalCol')}</th>
                     </tr>
                   </thead>
                   <tbody>

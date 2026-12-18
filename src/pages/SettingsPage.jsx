@@ -4,7 +4,7 @@ import BrandEmblem from '../components/BrandEmblem';
 import { CURRENCY_OPTIONS, LOGO_PRESETS, THEME_OPTIONS } from '../data/seedData';
 import { LANGUAGES } from '../data/translations';
 
-export default function SettingsPage({ settings, t, onSaveSettings, onResetDemoData }) {
+export default function SettingsPage({ settings, t, onSaveSettings, onResetDemoData, staffMode = false }) {
   const [form, setForm] = useState(settings);
   const [errors, setErrors] = useState({});
   const [confirmReset, setConfirmReset] = useState(false);
@@ -24,6 +24,10 @@ export default function SettingsPage({ settings, t, onSaveSettings, onResetDemoD
   };
 
   const validate = () => {
+    if (staffMode) {
+      setErrors({});
+      return true;
+    }
     const next = {};
     if (!form.restaurantName.trim()) next.restaurantName = t('common.required');
     if (!form.adminFirstName.trim()) next.adminFirstName = t('common.required');
@@ -60,8 +64,13 @@ export default function SettingsPage({ settings, t, onSaveSettings, onResetDemoD
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="settings-grid" noValidate>
-        <div className="panel">
+      <form
+        onSubmit={handleSubmit}
+        className={staffMode ? 'page-stack' : 'settings-grid'}
+        noValidate
+      >
+        {!staffMode && (
+          <div className="panel">
           <div className="panel-header">
             <div>
               <h2 className="panel-title">{t('settings.identityTitle')}</h2>
@@ -154,7 +163,8 @@ export default function SettingsPage({ settings, t, onSaveSettings, onResetDemoD
               </div>
             </div>
           </div>
-        </div>
+          </div>
+        )}
 
         <div className="panel">
           <div className="panel-header">
@@ -163,40 +173,44 @@ export default function SettingsPage({ settings, t, onSaveSettings, onResetDemoD
             </div>
           </div>
           <div className="panel-body" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <div className="form-grid-2">
-              <div className="form-field">
-                <label className="form-label">{t('auth.firstName')} *</label>
-                <input
-                  type="text"
-                  className={`form-control ${errors.adminFirstName ? 'has-error' : ''}`}
-                  value={form.adminFirstName}
-                  onChange={(e) => setForm({ ...form, adminFirstName: e.target.value })}
-                />
-                {errors.adminFirstName && <span className="form-error">{errors.adminFirstName}</span>}
-              </div>
+            {!staffMode && (
+              <div className="form-grid-2">
+                <div className="form-field">
+                  <label className="form-label">{t('auth.firstName')} *</label>
+                  <input
+                    type="text"
+                    className={`form-control ${errors.adminFirstName ? 'has-error' : ''}`}
+                    value={form.adminFirstName}
+                    onChange={(e) => setForm({ ...form, adminFirstName: e.target.value })}
+                  />
+                  {errors.adminFirstName && <span className="form-error">{errors.adminFirstName}</span>}
+                </div>
 
-              <div className="form-field">
-                <label className="form-label">{t('auth.lastName')} *</label>
-                <input
-                  type="text"
-                  className={`form-control ${errors.adminLastName ? 'has-error' : ''}`}
-                  value={form.adminLastName}
-                  onChange={(e) => setForm({ ...form, adminLastName: e.target.value })}
-                />
-                {errors.adminLastName && <span className="form-error">{errors.adminLastName}</span>}
+                <div className="form-field">
+                  <label className="form-label">{t('auth.lastName')} *</label>
+                  <input
+                    type="text"
+                    className={`form-control ${errors.adminLastName ? 'has-error' : ''}`}
+                    value={form.adminLastName}
+                    onChange={(e) => setForm({ ...form, adminLastName: e.target.value })}
+                  />
+                  {errors.adminLastName && <span className="form-error">{errors.adminLastName}</span>}
+                </div>
               </div>
-            </div>
+            )}
 
-            <div className="form-grid-3">
-              <div className="form-field">
-                <label className="form-label">{t('adminPanel.roleCol')}</label>
-                <input
-                  type="text"
-                  className="form-control"
-                  value={form.adminRole}
-                  onChange={(e) => setForm({ ...form, adminRole: e.target.value })}
-                />
-              </div>
+            <div className={staffMode ? 'form-grid-2' : 'form-grid-3'}>
+              {!staffMode && (
+                <div className="form-field">
+                  <label className="form-label">{t('adminPanel.roleCol')}</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    value={form.adminRole}
+                    onChange={(e) => setForm({ ...form, adminRole: e.target.value })}
+                  />
+                </div>
+              )}
 
               <div className="form-field">
                 <label className="form-label">{t('settings.languageLabel')}</label>
@@ -255,18 +269,20 @@ export default function SettingsPage({ settings, t, onSaveSettings, onResetDemoD
                 borderTop: '1px solid var(--border-subtle)',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'space-between',
+                justifyContent: staffMode ? 'flex-end' : 'space-between',
                 gap: 12,
                 flexWrap: 'wrap'
               }}
             >
-              <button
-                type="button"
-                className="btn btn-danger btn-sm"
-                onClick={() => setConfirmReset(true)}
-              >
-                {t('settings.resetBtn')}
-              </button>
+              {!staffMode && (
+                <button
+                  type="button"
+                  className="btn btn-danger btn-sm"
+                  onClick={() => setConfirmReset(true)}
+                >
+                  {t('settings.resetBtn')}
+                </button>
+              )}
               <button type="submit" className="btn btn-primary">
                 {t('settings.saveBtn')}
               </button>

@@ -61,8 +61,8 @@ export default function LoginPage({
   };
 
   const fillDemoCredentials = () => {
-    setIdentifier('admin');
-    setPassword('admin123');
+    setIdentifier('admin@janonaclub.uz');
+    setPassword('123456');
     setErrors({});
     setAuthError('');
   };
@@ -189,8 +189,8 @@ export default function LoginPage({
 
           <div className="auth-demo-box">
             <div className="auth-demo-meta">
-              <div><strong>{t('auth.demoAdmin')}:</strong> admin</div>
-              <div><strong>{t('auth.password')}:</strong> admin123</div>
+              <div><strong>{t('auth.demoAdmin')}:</strong> admin@janonaclub.uz</div>
+              <div><strong>{t('auth.password')}:</strong> 123456</div>
             </div>
             <button type="button" className="btn btn-secondary btn-sm" onClick={fillDemoCredentials}>
               {t('auth.autoFill')}
@@ -221,7 +221,7 @@ export default function LoginPage({
               onClick={onOpenStaffScreen}
             >
               <Icon name="customers" size={16} />
-              <span>Ishchilar sayti</span>
+              <span>{t('staffPortal.caption')}</span>
             </button>
           </div>
         </div>

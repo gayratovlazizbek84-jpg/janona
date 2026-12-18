@@ -96,6 +96,7 @@ export default function MenuPage({
   const menuItems = state.menuItems || [];
   const tables = state.hallTables || [];
   const posOrders = state.posOrders || [];
+  const categoryLabels = t('menu.categories') || {};
 
   const currentOrderNumber = `#${56998 + posOrders.length}`;
 
@@ -378,10 +379,10 @@ export default function MenuPage({
                   </span>
                   <div style={{ minWidth: 0 }}>
                     <div style={{ fontSize: '0.8rem', fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                      {cat === 'ALL' ? t('menu.allCategories') : cat}
+                      {cat === 'ALL' ? t('menu.allCategories') : categoryLabels[cat] || cat}
                     </div>
                     <div style={{ fontSize: '0.7rem', opacity: 0.78 }} className="tabular-nums">
-                      {count} items
+                      {count} {t('menu.itemsUnit')}
                     </div>
                   </div>
                 </button>
@@ -442,7 +443,7 @@ export default function MenuPage({
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
-                  <span className="table-sub-text">{item.category}</span>
+                  <span className="table-sub-text">{categoryLabels[item.category] || item.category}</span>
                   <button
                     type="button"
                     className={`badge ${item.available ? 'badge-success' : 'badge-danger'}`}

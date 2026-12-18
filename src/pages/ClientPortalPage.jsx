@@ -63,6 +63,10 @@ export default function ClientPortalPage({
     }, 0);
   }, [selectedTable, allMenuItems]);
 
+  const categoryLabels = t('menu.categories') || {};
+  const zoneLabels = t('hall.zones') || {};
+  const statusLabels = t('hall.statuses') || {};
+
   const handleSubmitOrder = (e) => {
     e.preventDefault();
     if (cart.length === 0) return;
@@ -73,7 +77,7 @@ export default function ClientPortalPage({
       grandTotal: cartTotal
     });
     setCart([]);
-    setBookSuccess('Buyurtmangiz qabul qilindi! Tez orada ofitsiantimiz yetkazadi.');
+    setBookSuccess(t('clientPortal.orderSuccess'));
     setTimeout(() => setBookSuccess(''), 4000);
   };
 
@@ -85,7 +89,7 @@ export default function ClientPortalPage({
       guestName: guestName.trim() || 'Mehmon',
       amount: amountToRequest
     });
-    setBookSuccess('Hisob (shot) so‘rovi adminga yuborildi! Tez orada ishchilarimiz olib kelishadi.');
+    setBookSuccess(t('clientPortal.billSuccess'));
     setTimeout(() => setBookSuccess(''), 5000);
   };
 
@@ -101,7 +105,7 @@ export default function ClientPortalPage({
       notes: bookNote.trim()
     });
     setBookNote('');
-    setBookSuccess('Stolingiz muvaffaqiyatli bron qilindi!');
+    setBookSuccess(t('clientPortal.bookSuccess'));
     setTimeout(() => setBookSuccess(''), 4000);
   };
 
@@ -138,7 +142,7 @@ export default function ClientPortalPage({
               {state.settings.restaurantName} — <span style={{ color: 'var(--gold-light)' }}>{t('nav.clientScreen')}</span>
             </h1>
             <p className="dashboard-hero-sub" style={{ borderBottom: 'none' }}>
-              Taomlar menyusi bilan tanishing, zallarni ko‘ring, buyurtma bering yoki shotni so‘rang
+              {t('clientPortal.subtitle')}
             </p>
           </div>
           <div className="filter-pills" style={{ position: 'relative', zIndex: 2 }}>
@@ -179,7 +183,7 @@ export default function ClientPortalPage({
                     className={`luxury-filter-pill ${catFilter === cat ? 'active' : ''}`}
                     onClick={() => setCatFilter(cat)}
                   >
-                    {cat === 'ALL' ? t('menu.allCategories') : cat}
+                    {cat === 'ALL' ? t('menu.allCategories') : categoryLabels[cat] || cat}
                   </button>
                 ))}
               </div>
@@ -192,7 +196,7 @@ export default function ClientPortalPage({
                       <div className="menu-pos-photo" style={{ height: 140 }}>
                         {item.imageUrl && <img src={item.imageUrl} alt={item.name} loading="lazy" />}
                       </div>
-                      <div className="table-sub-text">{item.category}</div>
+                      <div className="table-sub-text">{categoryLabels[item.category] || item.category}</div>
                       <h3 style={{ fontSize: '0.96rem', fontWeight: 700 }}>{item.name}</h3>
                       <p className="room-desc" style={{ fontSize: '0.76rem' }}>{item.description}</p>
                       <div className="menu-pos-controls" style={{ justifyContent: 'space-between' }}>
@@ -227,11 +231,11 @@ export default function ClientPortalPage({
 
               <form onSubmit={handleSubmitOrder} className="auth-form">
                 <div className="form-field">
-                  <label className="form-label">Ismingiz</label>
+                  <label className="form-label">{t('clientPortal.yourName')}</label>
                   <input
                     type="text"
                     className="form-control"
-                    placeholder="Ismingizni kiriting..."
+                    placeholder={t('clientPortal.namePh')}
                     value={guestName}
                     onChange={(e) => setGuestName(e.target.value)}
                   />
@@ -253,7 +257,7 @@ export default function ClientPortalPage({
 
                 {selectedTableCurrentBill > 0 && (
                   <div className="order-total-row tabular-nums" style={{ fontSize: '0.84rem' }}>
-                    <span>Stoldagi joriy hisob:</span>
+                    <span>{t('clientPortal.currentTableBill')}:</span>
                     <strong style={{ color: 'var(--gold-light)' }}>{formatMoney(selectedTableCurrentBill, currency)}</strong>
                   </div>
                 )}
@@ -279,7 +283,7 @@ export default function ClientPortalPage({
                   onClick={handleRequestBillClick}
                 >
                   <Icon name="coins" size={16} />
-                  <span>Shotni so‘rash (Hisobni yopish)</span>
+                  <span>{t('clientPortal.requestBillBtn')}</span>
                 </button>
               </form>
             </aside>
@@ -296,9 +300,9 @@ export default function ClientPortalPage({
                 >
                   <div className="room-visual" style={{ height: 175 }}>
                     <img src={tb.imageUrl || '/images/hall/table-modern-1.jpg'} alt={tb.number} />
-                    <span className="room-number-tag">{tb.zone}</span>
+                    <span className="room-number-tag">{zoneLabels[tb.zone] || tb.zone}</span>
                     <span className={`badge room-status-float ${tb.status === 'Available' ? 'badge-success' : 'badge-warning'}`}>
-                      {tb.status}
+                      {statusLabels[tb.status] || tb.status}
                     </span>
                   </div>
                   <div className="room-body" style={{ padding: 14 }}>
@@ -313,19 +317,19 @@ export default function ClientPortalPage({
 
             <div className="panel" style={{ height: 'fit-content' }}>
               <div className="panel-header">
-                <h2 className="panel-title">Stolni Bron Qilish</h2>
+                <h2 className="panel-title">{t('clientPortal.bookTableTitle')}</h2>
               </div>
               <div className="panel-body">
                 <form onSubmit={handleSubmitBooking} className="auth-form">
                   <div className="form-field">
-                    <label className="form-label">Ismingiz *</label>
+                    <label className="form-label">{t('clientPortal.yourName')} *</label>
                     <input
                       type="text"
                       className="form-control"
                       required
                       value={guestName}
                       onChange={(e) => setGuestName(e.target.value)}
-                      placeholder="Ismingiz"
+                      placeholder={t('clientPortal.namePh')}
                     />
                   </div>
                   <div className="form-field">
@@ -345,7 +349,7 @@ export default function ClientPortalPage({
                       <input type="date" className="form-control" value={bookDate} onChange={(e) => setBookDate(e.target.value)} />
                     </div>
                     <div className="form-field">
-                      <label className="form-label">Vaqt</label>
+                      <label className="form-label">{t('clientPortal.timeLabel')}</label>
                       <input type="time" className="form-control" value={bookTime} onChange={(e) => setBookTime(e.target.value)} />
                     </div>
                     <div className="form-field">

@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import Icon from './Icon';
 import BrandEmblem from './BrandEmblem';
 import LanguageSwitcher from './LanguageSwitcher';
+import { formatTodayPill } from '../data/formatters';
 
 const NAV_GROUPS = [
   {
@@ -47,13 +48,12 @@ export default function AppLayout({
   const initials = `${(settings.adminFirstName || currentUser.firstName || 'A')[0]}${(settings.adminLastName || currentUser.lastName || 'C')[0]
     }`.toUpperCase();
 
-  const localeMap = { uz: 'uz-UZ', ru: 'ru-RU', en: 'en-US' };
-  const todayFormatted = new Date().toLocaleDateString(localeMap[language] || 'en-US', {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric'
-  });
+  const todayFormatted = formatTodayPill(language);
+  const isSuperAdmin =
+    currentUser?.role === 'Super Admin' ||
+    currentUser?.role === 'General Director' ||
+    currentUser?.email === 'admin@janonaclub.uz' ||
+    currentUser?.email === 'admin@aureliaclub.uz';
 
   const handleSelectNav = (id) => {
     onNavigate(id);
@@ -68,11 +68,6 @@ export default function AppLayout({
     (state.customers || []).forEach((c) => {
       if (c.fullName.toLowerCase().includes(q) || c.membershipId.toLowerCase().includes(q)) {
         results.push({ id: c.id, title: c.fullName, tag: t('nav.customers'), page: 'customers' });
-      }
-    });
-    (state.rooms || []).forEach((r) => {
-      if (r.name.toLowerCase().includes(q) || r.roomNumber.toLowerCase().includes(q)) {
-        results.push({ id: r.id, title: `${r.name} (${r.roomNumber})`, tag: t('nav.rooms'), page: 'rooms' });
       }
     });
     (state.hallTables || []).forEach((tb) => {
@@ -125,7 +120,9 @@ export default function AppLayout({
             <div key={group.groupKey}>
               <div className="nav-group-label">{t(`nav.groups.${group.groupKey}`)}</div>
               <div className="nav-list">
-                {group.items.map((item) => {
+                {group.items
+                  .filter((item) => item.id !== 'adminPanel' || isSuperAdmin)
+                  .map((item) => {
                   const badgeCount = badges[item.id];
                   return (
                     <button

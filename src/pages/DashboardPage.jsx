@@ -2,12 +2,13 @@ import React, { useMemo, useState } from 'react';
 import Icon from '../components/Icon';
 import BrandEmblem from '../components/BrandEmblem';
 import { AreaWaveChart, DonutChart } from '../components/Charts';
-import { formatMoney } from '../data/formatters';
+import { formatMoney, formatWeekdayShort } from '../data/formatters';
 import { getTodayISO, offsetDateISO } from '../data/seedData';
 
 export default function DashboardPage({ state, t, onNavigate }) {
   const [chartPeriod, setChartPeriod] = useState('weekly');
   const currency = state.settings.currency;
+  const language = state.settings.language || 'uz';
   const today = getTodayISO();
 
   const metrics = useMemo(() => {
@@ -72,14 +73,14 @@ export default function DashboardPage({ state, t, onNavigate }) {
     for (let i = -6; i <= 0; i += 1) {
       const iso = offsetDateISO(i);
       const dt = new Date(`${iso}T12:00:00`);
-      const label = dt.toLocaleDateString('uz-UZ', { weekday: 'short' });
+      const label = formatWeekdayShort(dt, language);
       const value = state.transactions
         .filter((tx) => tx.date === iso)
         .reduce((sum, tx) => sum + Number(tx.amount || 0), 0);
       days.push({ label, value });
     }
     return days;
-  }, [chartPeriod, state.transactions, metrics.dailyRevenue]);
+  }, [chartPeriod, state.transactions, metrics.dailyRevenue, language]);
 
   const tableDonutSegments = [
     { label: t('dashboard.occupiedLabel'), value: metrics.occupiedTables, color: '#d4af37' },

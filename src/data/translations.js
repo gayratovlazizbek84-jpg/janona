@@ -321,7 +321,59 @@ export const TRANSLATIONS = {
       importBtn: 'JSON Fayldan Tiklash',
       roleCol: 'Lavozim / Rol',
       accountStatus: 'Hisob holati',
-      toggleStatus: 'Holatni o‘zgartirish'
+      toggleStatus: 'Holatni o‘zgartirish',
+      pinTitle: 'Admin panelga kirish uchun email va parolni kiriting',
+      emailLabel: 'Admin Email',
+      emailErr: "Noto'g'ri email! Faqat faol Admin email (masalan: admin@janonaclub.uz) bilan kirish mumkin.",
+      pinLabel: 'Admin Parol',
+      pinBtn: 'Kirish',
+      pinErr: "Noto'g'ri parol! Admin panel paroli: 123456",
+      totalEmployees: 'Jami Xodimlar',
+      payrollTotal: 'Oylik Maosh Fondi',
+      billReqTitle: 'Mijozlardan Hisob (Shot) So‘rovlari',
+      billReqSub: 'Mijoz shotni so‘raganda shu yerda ko‘rinadi — ishchilarga yetkazing',
+      billDispatchBtn: 'Ishchilarga yetkazish',
+      billPending: 'Admin kutmoqda',
+      billSent: 'Ishchilarga yuborildi',
+      billDone: 'Yopilgan',
+      empTitle: 'Xodimlar, Lavozimlar va Oylik Maoshlar',
+      empSub: 'Kim qaysi lavozimda ishlaydi va qancha oylik maosh olishini boshqaring',
+      empAddBtn: 'Yangi xodim qo‘shish',
+      empAllPos: 'Barcha lavozimlar',
+      empNameCol: 'Xodim F.I.Sh',
+      empPosCol: 'Lavozimi',
+      empSalaryCol: 'Oylik Maosh',
+      empShiftCol: 'Smena / Telefon',
+      empWorking: 'Ishlamoqda',
+      empLeave: "Ta'tilda",
+      empShiftLabel: 'Ish smenasi',
+      empHiredLabel: 'Ishga kirgan sana'
+    },
+    staffPortal: {
+      caption: 'Ishchilar Portali',
+      teamName: 'Zal va Oshxona Jamoasi',
+      roleMode: 'Xodimlar rejimi',
+      incomingBillsTitle: 'Admindan Kelgan Hisob Topshiriqlari',
+      incomingBillsSub: 'Mijozga hisobni olib boring va to‘lovni tasdiqlang',
+      noBills: 'Hozircha admindan kelgan faol hisob topshiriqlari yo‘q.',
+      adminSent: 'Admin yubordi',
+      acceptPayBtn: 'To‘lov qabul qilindi',
+      completedTitle: 'Yopilgan Hisoblar Tarixi',
+      paidBadge: 'To‘langan',
+      tableCol: 'Stol',
+      clientCol: 'Mijoz'
+    },
+    clientPortal: {
+      subtitle: 'Taomlar menyusi bilan tanishing, zallarni ko‘ring, buyurtma bering yoki shotni so‘rang',
+      yourName: 'Ismingiz',
+      namePh: 'Ismingizni kiriting...',
+      currentTableBill: 'Stoldagi joriy hisob',
+      requestBillBtn: 'Shotni so‘rash (Hisobni yopish)',
+      bookTableTitle: 'Stolni Bron Qilish',
+      timeLabel: 'Vaqt',
+      orderSuccess: 'Buyurtmangiz qabul qilindi! Tez orada ofitsiantimiz yetkazadi.',
+      billSuccess: 'Hisob (shot) so‘rovi adminga yuborildi! Tez orada ishchilarimiz olib kelishadi.',
+      bookSuccess: 'Stolingiz muvaffaqiyatli bron qilindi!'
     },
     settings: {
       heading: 'Restoran va Tizim Sozlamalari',
@@ -358,7 +410,26 @@ export const TRANSLATIONS = {
       emptyTable: 'Buyurtma yo‘q',
       tableNumber: 'Stol raqami',
       zone: 'Zona',
-      seats: "O'rinlar soni"
+      seats: "O'rinlar soni",
+      walkIn: 'Mehmon biriktirilmagan',
+      dishCol: 'Taom / Ichimlik',
+      priceCol: 'Narxi',
+      qtyCol: 'Soni',
+      subtotalCol: 'Jami',
+      photoUrl: 'Rasm URL (ixtiyoriy)',
+      uploadPhoto: 'Stol rasmini yuklash',
+      zones: {
+        'Main Hall': 'Asosiy zal',
+        Terrace: 'Teras',
+        'Lounge Bar': 'Launj-bar',
+        'VIP Alcove': 'VIP burchak'
+      },
+      statuses: {
+        Available: "Bo'sh",
+        Reserved: 'Bron qilingan',
+        Occupied: 'Band',
+        Cleaning: 'Tozalanmoqda'
+      }
     },
     menu: {
       heading: 'Restoran Menyusi',
@@ -398,7 +469,19 @@ export const TRANSLATIONS = {
       invoiceBtn: 'Faktura',
       draftBtn: 'Qoralama',
       voidBtn: 'Bekor (Void)',
-      transactionsBtn: 'To‘lovlar'
+      transactionsBtn: 'To‘lovlar',
+      itemsUnit: 'ta taom',
+      nameLabel: 'Nomi',
+      categoryLabel: 'Toifa',
+      photoUrl: 'Rasm URL (ixtiyoriy)',
+      uploadPhoto: 'Taom rasmini yuklash',
+      categories: {
+        Starters: 'Salat va Gazaklar',
+        'Main Course': 'Asosiy Taomlar',
+        'Grill & Seafood': 'Gril va Dengiz',
+        Desserts: 'Shirinliklar',
+        Beverages: 'Ichimliklar'
+      }
     }
   },
   ru: {
@@ -717,7 +800,59 @@ export const TRANSLATIONS = {
       importBtn: 'Восстановить из JSON',
       roleCol: 'Роль / Должность',
       accountStatus: 'Статус аккаунта',
-      toggleStatus: 'Переключить статус'
+      toggleStatus: 'Переключить статус',
+      pinTitle: 'Введите email и пароль для входа в Админ панель',
+      emailLabel: 'Email Админа',
+      emailErr: 'Неверный email! Вход разрешён только с активным email Админа (например: admin@janonaclub.uz).',
+      pinLabel: 'Пароль Админа',
+      pinBtn: 'Войти',
+      pinErr: 'Неверный пароль! Пароль Админ панели: 123456',
+      totalEmployees: 'Всего сотрудников',
+      payrollTotal: 'Фонд зарплаты',
+      billReqTitle: 'Запросы счёта от клиентов',
+      billReqSub: 'Запросы отображаются здесь — отправьте их официантам',
+      billDispatchBtn: 'Передать сотрудникам',
+      billPending: 'Ожидает админа',
+      billSent: 'Передано сотрудникам',
+      billDone: 'Закрыто',
+      empTitle: 'Сотрудники, должности и зарплаты',
+      empSub: 'Управляйте должностями, окладами и сменами персонала',
+      empAddBtn: 'Добавить сотрудника',
+      empAllPos: 'Все должности',
+      empNameCol: 'Ф.И.О. сотрудника',
+      empPosCol: 'Должность',
+      empSalaryCol: 'Зарплата (UZS)',
+      empShiftCol: 'Смена / Телефон',
+      empWorking: 'Работает',
+      empLeave: 'В отпуске',
+      empShiftLabel: 'Рабочая смена',
+      empHiredLabel: 'Дата найма'
+    },
+    staffPortal: {
+      caption: 'Портал сотрудников',
+      teamName: 'Команда зала и кухни',
+      roleMode: 'Режим персонала',
+      incomingBillsTitle: 'Счета от администратора',
+      incomingBillsSub: 'Отнесите счёт гостю и подтвердите оплату',
+      noBills: 'Нет активных счетов от администратора.',
+      adminSent: 'Отправлено админом',
+      acceptPayBtn: 'Оплата получена',
+      completedTitle: 'История закрытых счетов',
+      paidBadge: 'Оплачено',
+      tableCol: 'Стол',
+      clientCol: 'Гость'
+    },
+    clientPortal: {
+      subtitle: 'Изучайте меню, выбирайте зал, оформляйте заказ или запросите счёт',
+      yourName: 'Ваше имя',
+      namePh: 'Введите ваше имя...',
+      currentTableBill: 'Текущий счёт стола',
+      requestBillBtn: 'Запросить счёт (Закрыть)',
+      bookTableTitle: 'Бронирование стола',
+      timeLabel: 'Время',
+      orderSuccess: 'Ваш заказ принят! Официант скоро доставит его к столу.',
+      billSuccess: 'Запрос счёта отправлен администратору! Скоро сотрудники принесут счёт.',
+      bookSuccess: 'Стол успешно забронирован!'
     },
     settings: {
       heading: 'Настройки клуба и системы',
@@ -754,7 +889,26 @@ export const TRANSLATIONS = {
       emptyTable: 'Заказ пуст',
       tableNumber: 'Номер стола',
       zone: 'Зона',
-      seats: 'Мест'
+      seats: 'Мест',
+      walkIn: 'Гость не назначен',
+      dishCol: 'Блюдо',
+      priceCol: 'Цена',
+      qtyCol: 'Кол-во',
+      subtotalCol: 'Итого',
+      photoUrl: 'URL фото (необязательно)',
+      uploadPhoto: 'Загрузить фото стола',
+      zones: {
+        'Main Hall': 'Основной зал',
+        Terrace: 'Терраса',
+        'Lounge Bar': 'Лаунж-бар',
+        'VIP Alcove': 'VIP-ниша'
+      },
+      statuses: {
+        Available: 'Свободен',
+        Reserved: 'Забронирован',
+        Occupied: 'Занят',
+        Cleaning: 'Уборка'
+      }
     },
     menu: {
       heading: 'Меню ресторана',
@@ -794,7 +948,19 @@ export const TRANSLATIONS = {
       invoiceBtn: 'Счёт',
       draftBtn: 'Черновик',
       voidBtn: 'Аннулир.',
-      transactionsBtn: 'Финансы'
+      transactionsBtn: 'Финансы',
+      itemsUnit: 'позиций',
+      nameLabel: 'Название',
+      categoryLabel: 'Категория',
+      photoUrl: 'URL фото (необязательно)',
+      uploadPhoto: 'Загрузить фото блюда',
+      categories: {
+        Starters: 'Закуски',
+        'Main Course': 'Горячие блюда',
+        'Grill & Seafood': 'Гриль и морепродукты',
+        Desserts: 'Десерты',
+        Beverages: 'Напитки'
+      }
     }
   },
   en: {
@@ -1113,7 +1279,59 @@ export const TRANSLATIONS = {
       importBtn: 'Import JSON Backup',
       roleCol: 'Role / Access',
       accountStatus: 'Account Status',
-      toggleStatus: 'Toggle Status'
+      toggleStatus: 'Toggle Status',
+      pinTitle: 'Enter email and password to unlock Admin Panel',
+      emailLabel: 'Admin Email',
+      emailErr: 'Invalid email! Only an active Admin email (e.g. admin@janonaclub.uz) is permitted.',
+      pinLabel: 'Admin Password',
+      pinBtn: 'Unlock',
+      pinErr: 'Incorrect password! Admin Panel password is: 123456',
+      totalEmployees: 'Total Employees',
+      payrollTotal: 'Monthly Payroll',
+      billReqTitle: 'Client Bill Requests',
+      billReqSub: 'Requests appear here when guests ask for the check — dispatch to staff',
+      billDispatchBtn: 'Send to Staff',
+      billPending: 'Waiting Admin',
+      billSent: 'Sent to Staff',
+      billDone: 'Settled',
+      empTitle: 'Staff Directory, Positions & Salaries',
+      empSub: 'Manage who holds each role and their monthly salary',
+      empAddBtn: 'Add Employee',
+      empAllPos: 'All Positions',
+      empNameCol: 'Employee Name',
+      empPosCol: 'Position',
+      empSalaryCol: 'Monthly Salary',
+      empShiftCol: 'Shift / Phone',
+      empWorking: 'Working',
+      empLeave: 'On Leave',
+      empShiftLabel: 'Work Shift',
+      empHiredLabel: 'Hire Date'
+    },
+    staffPortal: {
+      caption: 'Staff Portal',
+      teamName: 'Hall & Kitchen Team',
+      roleMode: 'Staff Mode',
+      incomingBillsTitle: 'Bill Assignments from Admin',
+      incomingBillsSub: 'Bring the check to the table and confirm payment',
+      noBills: 'No active bill assignments from Admin.',
+      adminSent: 'Sent by Admin',
+      acceptPayBtn: 'Payment Received',
+      completedTitle: 'Settled Bills History',
+      paidBadge: 'Paid',
+      tableCol: 'Table',
+      clientCol: 'Guest'
+    },
+    clientPortal: {
+      subtitle: 'Browse dishes, preview dining tables, place orders, or request your bill',
+      yourName: 'Your Name',
+      namePh: 'Enter your name...',
+      currentTableBill: 'Current table bill',
+      requestBillBtn: 'Request Bill (Close Tab)',
+      bookTableTitle: 'Book a Table',
+      timeLabel: 'Time',
+      orderSuccess: 'Order received! Our waiter will serve your table shortly.',
+      billSuccess: 'Bill request sent to Admin! Staff will bring your check shortly.',
+      bookSuccess: 'Your table has been reserved!'
     },
     settings: {
       heading: 'Club & System Settings',
@@ -1150,7 +1368,26 @@ export const TRANSLATIONS = {
       emptyTable: 'No active order',
       tableNumber: 'Table Number',
       zone: 'Zone',
-      seats: 'Seats'
+      seats: 'Seats',
+      walkIn: 'Walk-in / Unassigned',
+      dishCol: 'Dish / Item',
+      priceCol: 'Price',
+      qtyCol: 'Qty',
+      subtotalCol: 'Subtotal',
+      photoUrl: 'Photo URL (Optional)',
+      uploadPhoto: 'Upload Table Photo',
+      zones: {
+        'Main Hall': 'Main Hall',
+        Terrace: 'Terrace',
+        'Lounge Bar': 'Lounge Bar',
+        'VIP Alcove': 'VIP Alcove'
+      },
+      statuses: {
+        Available: 'Available',
+        Reserved: 'Reserved',
+        Occupied: 'Occupied',
+        Cleaning: 'Cleaning'
+      }
     },
     menu: {
       heading: 'Menu',
@@ -1190,7 +1427,19 @@ export const TRANSLATIONS = {
       invoiceBtn: 'Invoice',
       draftBtn: 'Draft',
       voidBtn: 'Void',
-      transactionsBtn: 'Transactions'
+      transactionsBtn: 'Transactions',
+      itemsUnit: 'items',
+      nameLabel: 'Name',
+      categoryLabel: 'Category',
+      photoUrl: 'Photo URL (Optional)',
+      uploadPhoto: 'Upload Dish Photo',
+      categories: {
+        Starters: 'Starters',
+        'Main Course': 'Main Course',
+        'Grill & Seafood': 'Grill & Seafood',
+        Desserts: 'Desserts',
+        Beverages: 'Beverages'
+      }
     }
   }
 };
